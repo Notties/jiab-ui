@@ -8,11 +8,11 @@
   <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-765dcf?style=flat-square&labelColor=2d2240"></a> <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-765dcf?style=flat-square&labelColor=2d2240&logo=react&logoColor=fefaf3"></a> <a href="https://tailwindcss.com"><img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-765dcf?style=flat-square&labelColor=2d2240&logo=tailwindcss&logoColor=fefaf3"></a> <a href="https://www.typescriptlang.org"><img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-765dcf?style=flat-square&labelColor=2d2240&logo=typescript&logoColor=fefaf3"></a> <a href="https://bun.sh"><img alt="Bun 1.4" src="https://img.shields.io/badge/Bun-1.4-765dcf?style=flat-square&labelColor=2d2240&logo=bun&logoColor=fefaf3"></a>
 
   <p>
-    <a href="#quick-start"><b>Quick start</b></a> &nbsp;
-    <a href="#components"><b>Components</b></a> &nbsp;
-    <a href="#themes"><b>Themes</b></a> &nbsp;
-    <a href="#color-icons"><b>Icons</b></a> &nbsp;
-    <a href="#contributing"><b>Contributing</b></a> &nbsp;
+    <a href="#-quick-start"><b>Quick start</b></a> &nbsp;
+    <a href="#-components"><b>Components</b></a> &nbsp;
+    <a href="#-themes"><b>Themes</b></a> &nbsp;
+    <a href="#-color-icons"><b>Icons</b></a> &nbsp;
+    <a href="#-contributing"><b>Contributing</b></a> &nbsp;
     <a href="README.th.md"><b>ภาษาไทย</b></a>
   </p>
 </div>
