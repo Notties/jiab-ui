@@ -1,0 +1,31 @@
+{
+  "name": "jiab-ui",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Notties/jiab-ui.git" },
+  "workspaces": ["apps/*", "packages/*"],
+  "packageManager": "bun@1.4.5",
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "dev": "bun run --filter docs dev",
+    "build": "bun run --filter docs build",
+    "start": "bun run --filter docs start",
+    "tokens": "bun run --filter @jiab-ui/tokens build",
+    "icons": "bun run --filter @jiab-ui/react icons",
+    "art": "bun run --filter @jiab-ui/art build",
+    "props": "bun run --filter docs props",
+    "typecheck": "bun run --filter \"*\" typecheck",
+    "lint": "eslint .",
+    "test": "bun test packages apps/docs/src",
+    "check": "bun run typecheck && bun run lint && bun run props --check && bun run test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5"
+  },
+  "ignoreScripts": ["sharp", "unrs-resolver"],
+  "trustedDependencies": ["sharp", "unrs-resolver"]
+}
