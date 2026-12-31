@@ -1,0 +1,14 @@
+{
+  "name": "@jiab-ui/art",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "bun run src/build.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@jiab-ui/react": "workspace:*"
+  }
+}
