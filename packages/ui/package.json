@@ -1,0 +1,32 @@
+{
+  "name": "@jiab-ui/react",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./icons": "./src/color-icons/index.ts",
+    "./line-icons": "./src/icons.tsx",
+    "./drawings": "./src/color-icons/drawings.ts",
+    "./shapes": "./src/color-icons/shapes.ts",
+    "./use-marker": "./src/lib/use-marker.ts",
+    "./svg/*": "./svg/*",
+    "./styles.css": "./src/styles.css",
+    "./itim.css": "./src/itim.css"
+  },
+  "scripts": {
+    "icons": "bun run src/color-icons/build.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@jiab-ui/tokens": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.4.0"
+  },
+  "peerDependencies": { "react": "^19", "react-dom": "^19", "tailwindcss": "^4" },
+  "devDependencies": { "@types/react": "^19", "@types/react-dom": "^19", "react": "19.3.1", "react-dom": "19.3.1" }
+}

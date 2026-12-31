@@ -1,0 +1,207 @@
+/* More surfaces: materials to stand things on, patterns that go over any color, and edges cut like paper.
+   They are drawn here, so there are no pictures to load and every theme can color them */
+
+/* The color of a pattern when nobody chooses one with --pattern. Each ground picks a color its own text stays readable on.
+   It is only for the pattern on that ground, not for the ones inside it */
+@property --jiab-marks {
+  syntax: "*";
+  inherits: false;
+}
+
+/* How far the rays behind a picture have turned */
+@property --jiab-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* A soft wash of the main color, for a part that should stand out a little */
+@utility surface-tint {
+  --ring: var(--jiab-accent);
+  --jiab-marks: color-mix(in oklab, var(--jiab-accent) 15%, transparent);
+  background-color: color-mix(in oklab, var(--jiab-paper), var(--jiab-accent) 17%);
+  color: var(--jiab-ink);
+}
+/* The loudest one: the main color, dark enough for white text of any size */
+@utility surface-bold {
+  --ring: #fff;
+  --jiab-marks: rgb(18 15 38 / 0.17);
+  background-color: var(--jiab-bold);
+  color: #fff;
+}
+/* A stage curtain with folds. --curtain gives it another color; white text has to show on it */
+@utility surface-curtain {
+  --ring: #fff;
+  --jiab-marks: rgb(18 15 38 / 0.17);
+  --cloth: var(--curtain, var(--jiab-bold));
+  background-color: var(--cloth);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--cloth), #120f26 34%) 12%,
+    var(--cloth) 12.8% 61%,
+    color-mix(in oklab, var(--cloth), #120f26 17%) 61.8%
+  );
+  background-repeat: round;
+  background-size: 2.5rem 100%;
+  color: #fff;
+}
+/* Wooden planks, such as a table, a shelf or a stage. Put panels on it, or white text. Wood is wood, so it is the same in every theme */
+@utility surface-wood {
+  --ring: #fff;
+  --jiab-marks: rgb(18 15 38 / 0.2);
+  background: #9b5f40 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='168' fill='none' stroke='%23824c34' stroke-width='3' stroke-linecap='round'%3E%3Cpath fill='%238e5539' stroke='none' d='M0 56h420v56H0z'/%3E%3Cpath fill='%23955a3d' stroke='none' d='M0 112h420v56H0z'/%3E%3Cpath fill='%236f3f2b' stroke='none' d='M0 0h420v3.500H0zM0 56h420v3.500H0zM0 112h420v3.500H0zM148 0h3.500v56H148zM268 56h3.500v56H268zM88 112h3.500v56H88z'/%3E%3Cpath d='M22 24h58M44 38h28M190 20h34M250 36h92M372 22h24M30 82h74M150 94h50M300 80h38M352 96h46M24 142h34M120 136h66M208 150h36M290 138h88'/%3E%3Cellipse cx='106' cy='32' rx='13' ry='6.500'/%3E%3Cellipse cx='230' cy='84' rx='13' ry='6.500'/%3E%3Cellipse cx='262' cy='141' rx='11' ry='6'/%3E%3C/svg%3E");
+  color: #fff;
+  @variant contrast-more {
+    background: #5f3524;
+  }
+}
+/* A picnic cloth, for food and for playing outside */
+@utility surface-cloth {
+  --ring: var(--jiab-accent);
+  --jiab-marks: color-mix(in oklab, var(--jiab-accent) 20%, transparent);
+  background-color: var(--jiab-paper);
+  color: var(--jiab-ink);
+  @apply pattern-checks;
+}
+
+/* What patterns share: they are cut out of one flat color, behind what is inside. With more contrast they are gone.
+   The color is --pattern, or white on a tone such as bg-coin. --pattern-size makes the whole pattern larger or smaller */
+@utility drawn {
+  isolation: isolate;
+  :where(&) {
+    position: relative;
+  }
+  &::before {
+    --jiab-marks: inherit;
+    --jiab-turn: inherit;
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--pattern, var(--jiab-marks, rgb(255 255 255 / 0.34)));
+    pointer-events: none;
+  }
+  @variant contrast-more {
+    &::before {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    &::before {
+      display: none;
+    }
+  }
+}
+@utility pattern-dots {
+  @apply drawn;
+  &::before {
+    --size: var(--pattern-size, 2rem);
+    mask: radial-gradient(circle, #000 17%, #0000 18.5%) 0 0 / var(--size) var(--size), radial-gradient(circle, #000 17%, #0000 18.5%) calc(var(--size) / 2) calc(var(--size) / 2) / var(--size) var(--size);
+  }
+}
+/* Upright stripes, always a whole number of them. With `scalloped` it is an awning */
+@utility pattern-stripes {
+  @apply drawn;
+  &::before {
+    mask: linear-gradient(90deg, #000 50%, #0000 0) 0 0 / calc(var(--pattern-size, 2rem) * 2) 100% round;
+  }
+}
+@utility pattern-checks {
+  @apply drawn;
+  &::before {
+    --size: calc(var(--pattern-size, 1.25rem) * 2);
+    mask: linear-gradient(90deg, rgb(0 0 0 / 0.5) 50%, #0000 0) 0 0 / var(--size) 100%, linear-gradient(rgb(0 0 0 / 0.5) 50%, #0000 0) 0 0 / 100% var(--size);
+  }
+}
+/* Lines to write on. Give the text a line height of --pattern-size, or `leading-8` */
+@utility pattern-lines {
+  @apply drawn;
+  &::before {
+    mask: linear-gradient(#0000 calc(100% - 2px), #000 0) 0 0 / 100% var(--pattern-size, 2rem);
+  }
+}
+@utility pattern-waves {
+  @apply drawn;
+  &::before {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M4 11q6.500-7 13 0t13 0M34 31q6.500-7 13 0t13 0M-26 31q6.500-7 13 0t13 0'/%3E%3C/svg%3E") 0 0 / var(--pattern-size, 4.5rem);
+  }
+}
+@utility pattern-stars {
+  @apply drawn;
+  &::before {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' stroke='%23000' stroke-linejoin='round'%3E%3Cdefs%3E%3Cpath id='s' d='M0-10 2.900-4 9.500-3.100 4.800 1.500 5.900 8.100 0 5-5.900 8.100-4.800 1.500-9.500-3.100-2.900-4z' stroke-width='5'/%3E%3C/defs%3E%3Cuse href='%23s' transform='translate(26 28) rotate(-12)'/%3E%3Cuse href='%23s' transform='translate(88 86) rotate(14)'/%3E%3Cuse href='%23s' transform='translate(84 24) rotate(20) scale(.55)'/%3E%3Cuse href='%23s' transform='translate(30 88) rotate(-22) scale(.6)'/%3E%3Cg stroke='none'%3E%3Ccircle cx='57' cy='50' r='3.500'/%3E%3Ccircle cx='110' cy='52' r='3'/%3E%3Ccircle cx='58' cy='108' r='3'/%3E%3Ccircle cx='6' cy='62' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / var(--pattern-size, 6.5rem);
+  }
+}
+@utility pattern-confetti {
+  @apply drawn;
+  &::before {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M18 22l9 7M92 12l-4 11M58 44l11-3M104 56l6 9M22 72l-5 10M72 88l10 6M46 106l10-5'/%3E%3Cpath stroke-width='5' d='M44 14q6-7 10 0t10 0M88 34q-7 6 0 10t0 10M34 50q6-7 10 0M96 104q6-7 10 0'/%3E%3Cg fill='%23000' stroke='none'%3E%3Ccircle cx='10' cy='48' r='4.500'/%3E%3Ccircle cx='76' cy='66' r='4.500'/%3E%3Ccircle cx='46' cy='82' r='4'/%3E%3Ccircle cx='112' cy='86' r='4'/%3E%3Ccircle cx='76' cy='114' r='3.500'/%3E%3C/g%3E%3C/svg%3E") 0 0 / var(--pattern-size, 7.5rem);
+  }
+}
+/* Light behind a prize. The middle is --pattern-at, and --jiab-turn turns the rays */
+@utility pattern-rays {
+  @apply drawn;
+  &::before {
+    mask: repeating-conic-gradient(from calc(var(--jiab-turn, 0deg) - 7.5deg) at var(--pattern-at, 50% 50%), #000 0 14.8deg, #0000 15deg 29.8deg, #000 30deg);
+  }
+}
+
+/* A tray pressed into a panel. Something slides, fills up or rests in it */
+@utility sunken {
+  --ring: var(--jiab-focus);
+  background-color: var(--jiab-panel-deep);
+  box-shadow: inset 0 3px 0 rgb(18 15 38 / 0.14), inset 0 0 0 var(--jiab-line, 0px) currentColor;
+  color: var(--jiab-ink);
+}
+/* An empty place that waits for something */
+@utility slot {
+  --ring: var(--jiab-focus);
+  border: 3px dashed var(--jiab-lip);
+  @variant night {
+    border-color: var(--jiab-edge);
+  }
+  background-color: var(--jiab-panel-soft);
+  color: var(--jiab-ink);
+}
+/* Two more sheets below this one. They stick out 18px, so leave some room */
+@utility stacked {
+  border: 3px solid var(--jiab-edge);
+  box-shadow:
+    0 0 0 1.5px color-mix(in oklab, var(--lip, var(--jiab-lip)) 45%, transparent),
+    0 4px 0 var(--lip, var(--jiab-lip)),
+    0 12px 0 -5px var(--jiab-edge),
+    0 16px 0 -5px var(--lip, var(--jiab-lip)),
+    0 24px 0 -10px var(--jiab-edge),
+    0 28px 0 -10px var(--lip, var(--jiab-lip)),
+    0 34px 24px -10px rgb(18 15 38 / 0.2);
+}
+
+/* Edges are cut out with a mask, which cuts off a shadow too. So the box around them gets `lifted`. */
+
+/* Round bites along the bottom, such as an awning. --scallop is the width of one */
+@utility scalloped {
+  --half: calc(var(--scallop, 2rem) / 2);
+  /* between two pixels the mask leaves a hair of the lowest line, and `lifted` would draw it twice */
+  clip-path: inset(0 0 0.75px);
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--half) + 1px) no-repeat,
+    radial-gradient(25% 95% at 25% 0, #000 97%, #0000) 0 100% / calc(var(--half) * 4) var(--half) round no-repeat,
+    radial-gradient(25% 95% at 75% 0, #000 97%, #0000) 0 100% / calc(var(--half) * 4) var(--half) round no-repeat;
+}
+/* Little teeth along the bottom, such as a receipt that was torn off */
+@utility torn {
+  mask: conic-gradient(from -45deg at 50% 100%, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / var(--tooth, 1rem) 100% round no-repeat;
+}
+/* Small round bites all around, such as a postage stamp */
+@utility stamped {
+  --bite: var(--stamp, 0.3rem);
+  --hole: #0000 calc(var(--bite) - 0.5px), #000 var(--bite);
+  --step: calc(var(--bite) * 3.4);
+  mask:
+    radial-gradient(circle at 50% 0, var(--hole)) 0 0 / var(--step) 100% round no-repeat,
+    radial-gradient(circle at 50% 100%, var(--hole)) 0 0 / var(--step) 100% round no-repeat,
+    radial-gradient(circle at 0 50%, var(--hole)) 0 0 / 100% var(--step) no-repeat round,
+    radial-gradient(circle at 100% 50%, var(--hole)) 0 0 / 100% var(--step) no-repeat round;
+  mask-composite: intersect;
+}

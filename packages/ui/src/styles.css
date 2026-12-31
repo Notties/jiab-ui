@@ -1,0 +1,485 @@
+/* Jiab UI styles that utilities cannot express. Import after Tailwind and @jiab-ui/tokens. */
+@import "./surfaces.css";
+@import "./cursors.css";
+
+/* Movement is skipped when the system asks for it, or under data-motion="reduced" */
+@custom-variant moving {
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:where([data-motion="reduced"] *)) {
+      @slot;
+    }
+  }
+}
+
+/* More contrast, asked for on the page or by the system */
+@custom-variant contrast-more {
+  &:where([data-contrast="more"], [data-contrast="more"] *) {
+    @slot;
+  }
+  @media (prefers-contrast: more) {
+    &:not(:where([data-contrast="normal"], [data-contrast="normal"] *)) {
+      @slot;
+    }
+  }
+}
+
+/* After dark. Colors change by themselves, this is for what is more than a color */
+@custom-variant night {
+  &:where([data-mode="night"], [data-mode="night"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-mode="auto"], [data-mode="auto"] *) {
+      @slot;
+    }
+  }
+}
+
+/* On a component: the size of a color icon inside it. They have more detail than line icons, so they are a little larger */
+@custom-variant color-icon {
+  & svg[data-color-icon] {
+    @slot;
+  }
+}
+
+/* On something that holds its own button, such as a row in a list: while that button is under the pointer, or held down.
+   The button is marked with data-press. Buttons of other components inside it do not count */
+@custom-variant press-over {
+  @media (hover: hover) {
+    &:has([data-press]:hover):not(:has([data-jiab] [data-press]:hover)) {
+      @slot;
+    }
+  }
+}
+@custom-variant press-down {
+  &:has([data-press]:active):not(:has([data-jiab] [data-press]:active)) {
+    @slot;
+  }
+}
+
+/* Put `jiab` on <body>: font, text color and a focus ring color to start from */
+@utility jiab {
+  --ring: var(--jiab-focus);
+  color: var(--jiab-ink);
+  font-family: var(--jiab-font, "Fredoka Variable", "Fredoka", "Itim", ui-rounded, system-ui, sans-serif);
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* One soft ring everywhere. Each surface sets --ring to a color that shows on it */
+@utility focus-ring {
+  outline: max(4px, calc(var(--jiab-line, 0px) + 2px)) solid var(--ring, var(--jiab-focus));
+  outline-offset: var(--ring-offset, 3px);
+}
+
+@utility surface-panel {
+  --jiab-marks: color-mix(in oklab, var(--jiab-accent) 15%, transparent);
+  --ring: var(--jiab-focus);
+  background-color: var(--jiab-panel);
+  color: var(--jiab-ink);
+}
+@utility surface-paper {
+  --jiab-marks: color-mix(in oklab, var(--jiab-accent) 15%, transparent);
+  --ring: var(--jiab-accent);
+  background-color: var(--jiab-paper);
+  color: var(--jiab-ink);
+}
+@utility surface-sky {
+  --jiab-marks: rgb(255 255 255 / 0.5);
+  --ring: var(--jiab-ink);
+  @variant night {
+    --jiab-marks: rgb(255 255 255 / 0.1);
+  }
+  background-image: linear-gradient(var(--jiab-sky-1), var(--jiab-sky-2) 55%, var(--jiab-sky-3));
+  color: var(--jiab-ink);
+}
+@utility surface-hills {
+  --jiab-marks: rgb(255 255 255 / 0.3);
+  --ring: var(--jiab-ink);
+  @variant night {
+    --jiab-marks: rgb(255 255 255 / 0.07);
+  }
+  background-color: var(--jiab-hill-3);
+  background-image: linear-gradient(var(--jiab-hill-2), var(--jiab-hill-3) 34%, var(--jiab-hill-4));
+  color: var(--jiab-ink);
+}
+/* An evening scene. Put panels on top of it, or white text */
+@utility surface-night {
+  --jiab-marks: rgb(255 255 255 / 0.2);
+  --ring: #fff;
+  background-color: var(--jiab-night-2);
+  background-image: linear-gradient(var(--jiab-night-1), var(--jiab-night-2));
+  color: #fff;
+}
+
+/* How far a key is lifted under the pointer, and how far it is held down. Things inside a key do not take them over */
+@property --jiab-rise {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --jiab-sink {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+/* How far the light bands behind a picture have moved */
+@property --jiab-light {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* What everything raised is made of: a white edge and a solid lip below it. A thin line of the lip's color goes around
+   the edge, or white would be lost on a page that is nearly white.
+   --lip is the color of the lip, --lip-size how far it sticks out */
+@utility key {
+  border: 3px solid var(--jiab-edge);
+  box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--lip, var(--jiab-lip)) 45%, transparent), 0 calc(var(--lip-size, 4px) + var(--jiab-rise, 0px) - var(--jiab-sink, 0px)) 0 var(--lip, var(--jiab-lip));
+}
+/* Under the pointer: it rises a little */
+@utility key-up {
+  --jiab-rise: 2px;
+  translate: 0 -2px;
+}
+/* Held down: it sinks onto its lip. That is a `transform`, so it can come back with a spring while the rise above stays calm */
+@utility key-down {
+  --jiab-rise: 0px;
+  --jiab-sink: calc(var(--lip-size, 4px) - 1px);
+  translate: none;
+  transform: translateY(calc(var(--lip-size, 4px) - 1px));
+}
+@utility key-moves {
+  transition:
+    translate 260ms var(--ease-gentle),
+    --jiab-rise 260ms var(--ease-gentle),
+    transform 320ms cubic-bezier(0.3, 2.2, 0.5, 1),
+    --jiab-sink 320ms cubic-bezier(0.3, 2.2, 0.5, 1);
+}
+@utility key-sinks {
+  transition: translate 80ms ease-out, --jiab-rise 80ms ease-out, transform 80ms ease-out, --jiab-sink 80ms ease-out;
+}
+/* The place to press covers the lip and stays that big while the key moves, so the pointer never slips off its edge.
+   Needs `position: relative` */
+@utility key-area {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc(-2px - var(--lip-size, 4px)) -3px calc(-3px - var(--lip-size, 4px));
+    border-radius: inherit;
+  }
+}
+/* How everything you press moves: up a little and calmly under the pointer, down at once while you hold it, and back with a spring.
+   Goes together with `key` or `picked` */
+@utility springy {
+  position: relative;
+  @apply key-area;
+  @variant hover {
+    @apply key-up;
+  }
+  @variant active {
+    @apply key-down;
+  }
+  @variant moving {
+    @apply key-moves;
+    &:active {
+      @apply key-sinks;
+    }
+  }
+}
+/* The same for something that holds its button. The button gets data-press and `key-area` */
+@utility springy-holder {
+  position: relative;
+  @variant press-over {
+    @apply key-up;
+  }
+  @variant press-down {
+    @apply key-down;
+  }
+  @variant moving {
+    @apply key-moves;
+    @variant press-down {
+      @apply key-sinks;
+    }
+  }
+}
+/* The picture on something you press leans over under the pointer, and squeezes while you hold it */
+@utility lively {
+  @variant moving {
+    & > :is(svg, img, [data-picture]) {
+      @apply gentle;
+    }
+    @variant hover {
+      & > :is(svg, img, [data-picture]) {
+        rotate: -8deg;
+        scale: 1.12;
+      }
+    }
+    @variant active {
+      & > :is(svg, img, [data-picture]) {
+        scale: 0.9;
+      }
+    }
+  }
+}
+/* Panels and cards: the same edge and lip, plus a soft shadow on the ground */
+@utility raised {
+  border: 3px solid var(--jiab-edge);
+  box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--lip, var(--jiab-lip)) 45%, transparent), 0 5px 0 var(--lip, var(--jiab-lip)), 0 14px 28px rgb(18 15 38 / 0.2);
+}
+/* The one that is chosen, everywhere: the brightest, with an edge and lip in the main color */
+@utility picked {
+  --lip: var(--jiab-main-lip);
+  --lip-size: 3px;
+  border-color: var(--jiab-main);
+  background-color: var(--jiab-bright);
+  box-shadow: 0 calc(3px + var(--jiab-rise, 0px) - var(--jiab-sink, 0px)) 0 var(--jiab-main-lip);
+}
+
+/* Whatever answers the pointer goes along calmly and stops where it should, and so do its colors.
+   To point at something is not to press it, so nothing bounces yet */
+@utility gentle {
+  transition:
+    translate 260ms var(--ease-gentle),
+    rotate 260ms var(--ease-gentle),
+    scale 260ms var(--ease-gentle),
+    color 160ms ease-out,
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    box-shadow 160ms ease-out,
+    text-decoration 160ms ease-out;
+}
+/* What you press, choose or open springs into place. Put it on that state only and `gentle` on the part itself:
+   on the way back a spring would go too far, and turn something small inside out. Colors never spring */
+@utility springing {
+  transition:
+    translate 300ms var(--ease-squish),
+    rotate 300ms var(--ease-squish),
+    scale 300ms var(--ease-squish),
+    color 160ms ease-out,
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    box-shadow 160ms ease-out;
+}
+
+/* The frame of something you pick, one for each. It never travels: it snaps on where you press and is there from the first moment,
+   and the old one fades out where it was. `--snap` is the size it comes from: larger for a frame, smaller for a key behind the words */
+@utility snaps {
+  opacity: 0;
+  scale: var(--snap, 0.86);
+  @variant moving {
+    transition: opacity 110ms ease-out, scale 0s 110ms;
+  }
+}
+@utility snaps-on {
+  opacity: 1;
+  scale: 1;
+  @variant moving {
+    transition: opacity 40ms, scale 240ms var(--ease-squish);
+  }
+}
+
+/* One marker for a whole list, a child of the list that `useMarker` looks after. It slides to the chosen item.
+   This is for places you go to, such as tabs and pages. For things you pick there is `snaps`.
+   The edges behind take a little longer than the ones in front, so it stretches softly on the way */
+@utility glider {
+  --go-first: 260ms var(--ease-glide);
+  --go-last: 360ms var(--ease-glide);
+  --go-top: var(--go-last);
+  --go-right: var(--go-last);
+  --go-bottom: var(--go-last);
+  --go-left: var(--go-last);
+  position: absolute;
+  inset: var(--at-top) var(--at-right) var(--at-bottom) var(--at-left);
+  :where([data-way~="up"]) > & {
+    --go-top: var(--go-first);
+  }
+  :where([data-way~="right"]) > & {
+    --go-right: var(--go-first);
+  }
+  :where([data-way~="down"]) > & {
+    --go-bottom: var(--go-first);
+  }
+  :where([data-way~="left"]) > & {
+    --go-left: var(--go-first);
+  }
+  :where(:not([data-marked])) > & {
+    display: none;
+  }
+  @variant moving {
+    :where(:not([data-still])) > & {
+      transition: top var(--go-top), right var(--go-right), bottom var(--go-bottom), left var(--go-left);
+    }
+  }
+}
+
+/* The line around things you type in. The clear outline shows up in Windows high contrast */
+@utility outlined {
+  border: 2px solid var(--box, var(--jiab-outline));
+  box-shadow: 0 0 0 var(--box-more, 0px) var(--box, transparent);
+  outline: 3px solid transparent;
+}
+@utility outlined-focus {
+  --box: var(--jiab-focus);
+  --box-more: max(1px, var(--jiab-line, 0px));
+}
+@utility outlined-error {
+  --box: var(--jiab-error);
+  --box-more: max(1px, var(--jiab-line, 0px));
+}
+
+/* An outline that only appears with more contrast */
+@utility contrast-line {
+  box-shadow: inset 0 0 0 var(--jiab-line, 0px) currentColor;
+}
+/* Two diagonal light bands behind a picture. Color comes from --art, and --jiab-light moves them along */
+@utility art-bands {
+  --band: color-mix(in oklab, var(--art, var(--jiab-common)), #fff 20%);
+  background: linear-gradient(
+      112deg,
+      transparent calc(24% + var(--jiab-light, 0%)),
+      var(--band) calc(24.3% + var(--jiab-light, 0%)) calc(48% + var(--jiab-light, 0%)),
+      transparent calc(48.3% + var(--jiab-light, 0%)) calc(64% + var(--jiab-light, 0%)),
+      var(--band) calc(64.3% + var(--jiab-light, 0%)) calc(76% + var(--jiab-light, 0%)),
+      transparent calc(76.3% + var(--jiab-light, 0%))
+    ),
+    var(--art, var(--jiab-common));
+}
+
+/* A ticket with a bite out of its top and bottom, --notch from the left. The mask cuts off its own shadow too,
+   so the box around it gets `lifted` */
+@utility notched {
+  mask: radial-gradient(circle 0.625rem at var(--notch) 0, #0000 96%, #000), radial-gradient(circle 0.625rem at var(--notch) 100%, #0000 96%, #000);
+  mask-composite: intersect;
+}
+/* The lip and the ground shadow of `raised`, for a shape that is not a box */
+@utility lifted {
+  --below: drop-shadow(0 5px 0 var(--lip, var(--jiab-lip))) drop-shadow(0 12px 12px rgb(18 15 38 / 0.18));
+  filter: var(--below);
+  /* the dark edge that everything else gets then, around the bites too */
+  @variant contrast-more {
+    filter: drop-shadow(2px 0 0 var(--jiab-edge)) drop-shadow(-2px 0 0 var(--jiab-edge)) drop-shadow(0 2px 0 var(--jiab-edge)) drop-shadow(0 -2px 0 var(--jiab-edge)) var(--below);
+  }
+  @media (forced-colors: active) {
+    filter: none;
+  }
+}
+/* Candy stripes in the color of --art. There are three more on the left than you see, so `animate-candy` can roll them in */
+@utility candy {
+  --stripe: color-mix(in oklab, var(--art, var(--jiab-main)), #fff 24%);
+  background: repeating-linear-gradient(112deg, var(--art, var(--jiab-main)) 0 0.75rem, var(--stripe) 0 1.5rem) -4.8534rem 0 / calc(100% + 4.8534rem) 100%;
+}
+/* Colors for charts, always in this order. Neighbors stay apart for people who see fewer colors, and each reaches 3 to 1 on a panel.
+   The night has its own. The sixth is for everything that is left over */
+@utility chart-colors {
+  --jiab-chart-1: #7758dc;
+  --jiab-chart-2: #db681c;
+  --jiab-chart-3: #1a90b0;
+  --jiab-chart-4: #d94a86;
+  --jiab-chart-5: #569429;
+  --jiab-chart-6: var(--jiab-outline);
+  @variant night {
+    --jiab-chart-1: #9580ee;
+    --jiab-chart-2: #d97028;
+    --jiab-chart-3: #2a9aba;
+    --jiab-chart-4: #dc5a8c;
+    --jiab-chart-5: #69a33a;
+  }
+}
+/* A band of light for things that are still loading. It is as wide as the window, so with `animate-shine` one light goes over all of them */
+@utility shimmer {
+  background-color: var(--jiab-panel-deep);
+  background-image: linear-gradient(112deg, transparent 42%, var(--jiab-panel-soft) 42.2% 51%, transparent 51.2% 54%, var(--jiab-panel-soft) 54.2% 57%, transparent 57.2%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100vw 100vh;
+}
+
+@layer components {
+  /* Selected text, like a marker pen in the color of the theme. Windows high contrast has its own color for this */
+  @media (forced-colors: none) {
+    .jiab::selection,
+    .jiab ::selection {
+      background-color: color-mix(in oklab, var(--jiab-main) 34%, var(--jiab-paper));
+      color: var(--jiab-ink);
+    }
+  }
+
+  /* --knob and --fill come from the box around it, because the bubble needs them too */
+  .jiab-range {
+    /* the color ends under the middle of the knob, which never leaves the track */
+    --end: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--fill, 0.5));
+    appearance: none;
+    height: 3rem;
+    width: 100%;
+    margin: 0;
+    background: none;
+    cursor: var(--jiab-cursor-pointer, pointer);
+    outline: 0;
+  }
+  .jiab-range::-webkit-slider-runnable-track {
+    height: 1.125rem;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--jiab-main) var(--end), var(--jiab-panel-deep) 0);
+    box-shadow: inset 0 3px 0 rgb(18 15 38 / 0.14);
+  }
+  .jiab-range::-moz-range-track {
+    height: 1.125rem;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--jiab-main) var(--end), var(--jiab-panel-deep) 0);
+    box-shadow: inset 0 3px 0 rgb(18 15 38 / 0.14);
+  }
+  .jiab-range::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: var(--knob);
+    height: var(--knob);
+    margin-top: calc((1.125rem - var(--knob)) / 2 - 2px);
+    border: 4px solid var(--jiab-main);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 0 var(--jiab-main-lip);
+  }
+  .jiab-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--knob);
+    height: var(--knob);
+    border: 4px solid var(--jiab-main);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 0 var(--jiab-main-lip);
+  }
+  /* the knob is a key too: it sinks while you hold it */
+  .jiab-range:enabled:active::-webkit-slider-thumb {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 var(--jiab-main-lip);
+  }
+  .jiab-range:enabled:active::-moz-range-thumb {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 var(--jiab-main-lip);
+  }
+  .jiab-range:focus-visible::-webkit-slider-thumb {
+    outline: 4px solid var(--ring, var(--jiab-focus));
+    outline-offset: 3px;
+  }
+  .jiab-range:focus-visible::-moz-range-thumb {
+    outline: 4px solid var(--ring, var(--jiab-focus));
+    outline-offset: 3px;
+  }
+  .jiab-range:disabled {
+    opacity: 0.5;
+    cursor: var(--jiab-cursor-default, default);
+  }
+
+  /* Windows high contrast drops backgrounds and shadows, so shapes need a real border. Parts that only hold other parts take it away again */
+  @media (forced-colors: active) {
+    [data-jiab] {
+      border: 2px solid ButtonText;
+    }
+    [data-jiab]:is([aria-selected="true"], [aria-pressed="true"], [aria-current="page"]),
+    [data-jiab]:has(> input:checked) {
+      /* has to win over the edge colors, which sit in a later layer */
+      border-color: Highlight !important;
+    }
+  }
+}

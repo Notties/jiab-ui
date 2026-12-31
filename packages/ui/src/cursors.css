@@ -1,0 +1,61 @@
+/*
+ * The cursors of <Cursor>. It hands its pictures down as --jiab-cursor-*, and Tailwind's own cursor classes pick them up here.
+ * Without <Cursor> they are the plain cursors of the system.
+ */
+@utility cursor-default { cursor: var(--jiab-cursor-default, default); }
+@utility cursor-pointer { cursor: var(--jiab-cursor-pointer, pointer); }
+@utility cursor-text { cursor: var(--jiab-cursor-text, text); }
+@utility cursor-vertical-text { cursor: var(--jiab-cursor-vertical-text, vertical-text); }
+@utility cursor-help { cursor: var(--jiab-cursor-help, help); }
+@utility cursor-context-menu { cursor: var(--jiab-cursor-context-menu, context-menu); }
+@utility cursor-progress { cursor: var(--jiab-cursor-progress, progress); }
+@utility cursor-wait { cursor: var(--jiab-cursor-wait, wait); }
+@utility cursor-grab { cursor: var(--jiab-cursor-grab, grab); }
+@utility cursor-grabbing { cursor: var(--jiab-cursor-grabbing, grabbing); }
+@utility cursor-move { cursor: var(--jiab-cursor-move, move); }
+@utility cursor-all-scroll { cursor: var(--jiab-cursor-all-scroll, all-scroll); }
+@utility cursor-copy { cursor: var(--jiab-cursor-copy, copy); }
+@utility cursor-alias { cursor: var(--jiab-cursor-alias, alias); }
+@utility cursor-no-drop { cursor: var(--jiab-cursor-no-drop, no-drop); }
+@utility cursor-not-allowed { cursor: var(--jiab-cursor-not-allowed, not-allowed); }
+@utility cursor-crosshair { cursor: var(--jiab-cursor-crosshair, crosshair); }
+@utility cursor-cell { cursor: var(--jiab-cursor-cell, cell); }
+@utility cursor-zoom-in { cursor: var(--jiab-cursor-zoom-in, zoom-in); }
+@utility cursor-zoom-out { cursor: var(--jiab-cursor-zoom-out, zoom-out); }
+@utility cursor-col-resize { cursor: var(--jiab-cursor-col-resize, col-resize); }
+@utility cursor-row-resize { cursor: var(--jiab-cursor-row-resize, row-resize); }
+@utility cursor-ew-resize { cursor: var(--jiab-cursor-ew-resize, ew-resize); }
+@utility cursor-ns-resize { cursor: var(--jiab-cursor-ns-resize, ns-resize); }
+@utility cursor-nesw-resize { cursor: var(--jiab-cursor-nesw-resize, nesw-resize); }
+@utility cursor-nwse-resize { cursor: var(--jiab-cursor-nwse-resize, nwse-resize); }
+@utility cursor-n-resize { cursor: var(--jiab-cursor-n-resize, n-resize); }
+@utility cursor-ne-resize { cursor: var(--jiab-cursor-ne-resize, ne-resize); }
+@utility cursor-e-resize { cursor: var(--jiab-cursor-e-resize, e-resize); }
+@utility cursor-se-resize { cursor: var(--jiab-cursor-se-resize, se-resize); }
+@utility cursor-s-resize { cursor: var(--jiab-cursor-s-resize, s-resize); }
+@utility cursor-sw-resize { cursor: var(--jiab-cursor-sw-resize, sw-resize); }
+@utility cursor-w-resize { cursor: var(--jiab-cursor-w-resize, w-resize); }
+@utility cursor-nw-resize { cursor: var(--jiab-cursor-nw-resize, nw-resize); }
+
+/* what the browser decides by itself, for elements without a class */
+@layer base {
+  [data-cursors] {
+    cursor: var(--jiab-cursor-default, default);
+  }
+  [data-cursors] :where(:any-link, summary, label[for], select, button, [role="button"], input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"])) {
+    cursor: var(--jiab-cursor-pointer, pointer);
+  }
+  [data-cursors] :where(input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="tel"], [type="url"], [type="number"], [type="date"], [type="time"]), textarea, [contenteditable="true"]) {
+    cursor: var(--jiab-cursor-text, text);
+  }
+  [data-cursors] :where(button, input, select, textarea):disabled {
+    cursor: var(--jiab-cursor-not-allowed, not-allowed);
+  }
+  /* the finger bends while the button is down */
+  [data-cursors] :is(a, button, label, summary, input, select, [role="button"], [role="option"], [role="tab"], [role^="menuitem"]):active {
+    --jiab-cursor-pointer: var(--jiab-cursor-pressed);
+  }
+  [data-cursors] :is(:disabled, [aria-disabled="true"], [data-disabled]) {
+    --jiab-cursor-default: var(--jiab-cursor-not-allowed);
+  }
+}
