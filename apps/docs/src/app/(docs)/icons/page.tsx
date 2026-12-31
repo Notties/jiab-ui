@@ -1,12 +1,11 @@
 import { GiftColorIcon } from "@jiab-ui/react/icons";
-import type { Metadata } from "next";
 import { C, Code } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { Example } from "@/components/example";
 import { ButtonsDemo, LooksDemo, PickerDemo, PicturesDemo, SizesDemo, ThemeToneDemo, TonesDemo } from "@/demos/icons";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
-export const metadata: Metadata = { title: "Color icons", description: pageAt("/icons").page.text };
+export const metadata = pageMeta("/icons");
 
 export default function IconsPage() {
   return (

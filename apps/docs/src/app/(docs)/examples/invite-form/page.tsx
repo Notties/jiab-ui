@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Art } from "@/components/art";
 import { Code } from "@/components/code";
 import { Doc } from "@/components/doc";
@@ -6,10 +5,10 @@ import { Example } from "@/components/example";
 import { MadeOf } from "@/components/made-of";
 import { InviteForm } from "@/demos/invite-form";
 import { demoCode } from "@/docs/read-demo";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/examples/invite-form";
-export const metadata: Metadata = { title: "Invite form", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function InviteFormPage() {
   return (

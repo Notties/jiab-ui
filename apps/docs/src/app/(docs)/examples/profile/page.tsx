@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import { Art } from "@/components/art";
 import { Code } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { MadeOf } from "@/components/made-of";
 import { PageFrame } from "@/components/page-frame";
 import { demoCode } from "@/docs/read-demo";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/examples/profile";
-export const metadata: Metadata = { title: "Profile page", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function ProfilePage() {
   return (

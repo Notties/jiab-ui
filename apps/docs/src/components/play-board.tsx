@@ -6,10 +6,32 @@ import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from 
 import { Alive, type FriendName } from "./friend";
 import { Clouds, Hills, Moon, NightSky } from "./hills";
 import { useLook } from "./look";
+import { useWords } from "./speak";
 
-const papers = (["rose", "sunny", "mint", "sky", "grape", "orange"] as const).map((value) => ({ value, label: value[0]!.toUpperCase() + value.slice(1), color: wraps[value].face }));
+const papers = (["rose", "sunny", "mint", "sky", "grape", "orange"] as const).map((value) => ({ value, color: wraps[value].face }));
 type Paper = (typeof papers)[number]["value"];
 const prizes = { rose: HeadphonesColorIcon, sunny: WatermelonColorIcon, mint: IceCreamColorIcon, sky: BobaColorIcon, grape: CrownColorIcon, orange: MangoColorIcon } satisfies Partial<Record<WrapName, typeof MangoColorIcon>>;
+const english = {
+  picture: (friends: number, paper: Paper, open: boolean) => `${friends} friends around ${open ? "an open" : "a"} ${paper} present`,
+  colors: { rose: "Rose", sunny: "Sunny", mint: "Mint", sky: "Sky", grape: "Grape", orange: "Orange" } as Record<Paper, string>,
+  paper: "Paper",
+  friends: "Friends",
+  music: "Music",
+  dance: "Everybody dances.",
+  open: "Open the present",
+  wrap: "Wrap it again",
+};
+const thaiColors: Record<Paper, string> = { rose: "ชมพู", sunny: "เหลือง", mint: "มินต์", sky: "ฟ้า", grape: "ม่วง", orange: "ส้ม" };
+const thai: typeof english = {
+  picture: (friends, paper, open) => `เพื่อน ${friends} ตัวรอบกล่องของขวัญสี${thaiColors[paper]}${open ? "ที่เปิดแล้ว" : ""}`,
+  colors: thaiColors,
+  paper: "กระดาษห่อ",
+  friends: "จำนวนเพื่อน",
+  music: "เปิดเพลง",
+  dance: "ทุกตัวจะเต้น",
+  open: "เปิดของขวัญ",
+  wrap: "ห่อใหม่",
+};
 /** They stand to the left and to the right of the present in turn. */
 const guests: readonly FriendName[] = ["otter", "elephant", "kitty", "gecko", "buffalo", "duck"];
 
@@ -45,6 +67,7 @@ export function PlayBoard() {
   const [party, setParty] = useState<Party>({ paper: "rose", friends: 3, dance: false, open: false });
   const change = (part: Partial<Party>) => setParty((now) => ({ ...now, ...part }));
   const { motion } = useLook();
+  const say = useWords(english, thai);
   const [seen, setSeen] = useState(false);
   const [over, setOver] = useState(false);
   /** Somebody pressed something. From then on the board is theirs. */
@@ -131,7 +154,7 @@ export function PlayBoard() {
       onFocus={() => setYours(true)}
       className="surface-panel relative grid raised gap-5 rounded-[1.875rem] p-3 sm:p-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-7"
     >
-      <div role="img" aria-label={`${party.friends} friends around ${open ? "an open" : "a"} ${paper} present`} className="surface-sky relative min-h-64 overflow-hidden rounded-[1.25rem] sm:min-h-84">
+      <div role="img" aria-label={say.picture(party.friends, paper, open)} className="surface-sky relative min-h-64 overflow-hidden rounded-[1.25rem] sm:min-h-84">
         <NightSky />
         <Moon className="top-6 right-[10%] w-12" />
         <Clouds className="top-7 left-[8%] w-24 opacity-70" />
@@ -151,10 +174,10 @@ export function PlayBoard() {
         {open && <Confetti sound={yours} pieces={26} />}
       </div>
       <div className="grid content-center gap-4.5 px-2 pt-1 pb-3 sm:px-3 lg:pr-4">
-        <ColorChoice label="Paper" options={papers} value={paper} onValueChange={(next) => change({ paper: next, open: false })} />
-        <Slider label="Friends" min={1} max={most} value={party.friends} onValueChange={(next) => change({ friends: next })} />
-        <Switch label="Music" hint="Everybody dances." checked={dance} onCheckedChange={(on) => change({ dance: on })} />
-        <Button data-open="" size="lg" fullWidth sound={open ? "tuck" : "gift"} variant={open ? "quiet" : "primary"} onClick={() => change({ open: !open })}>{open ? "Wrap it again" : "Open the present"}</Button>
+        <ColorChoice label={say.paper} options={papers.map((one) => ({ ...one, label: say.colors[one.value] }))} value={paper} onValueChange={(next) => change({ paper: next, open: false })} />
+        <Slider label={say.friends} min={1} max={most} value={party.friends} onValueChange={(next) => change({ friends: next })} />
+        <Switch label={say.music} hint={say.dance} checked={dance} onCheckedChange={(on) => change({ dance: on })} />
+        <Button data-open="" size="lg" fullWidth sound={open ? "tuck" : "gift"} variant={open ? "quiet" : "primary"} onClick={() => change({ open: !open })}>{open ? say.wrap : say.open}</Button>
       </div>
       <span ref={hand} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-10 hidden opacity-0 data-on:opacity-100 moving:block moving:transition-[translate,opacity] moving:duration-[700ms,250ms] moving:ease-glide">
         <PointColorIcon look="sticker" className="-mt-1 -ml-7 size-16 origin-top" />

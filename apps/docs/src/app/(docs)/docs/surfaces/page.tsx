@@ -1,16 +1,15 @@
 import { cn } from "@jiab-ui/react";
 import { ChickColorIcon, CoinColorIcon } from "@jiab-ui/react/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Art } from "@/components/art";
 import { C } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { Example } from "@/components/example";
 import { SurfaceMixer } from "@/components/surface-mixer";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/docs/surfaces";
-export const metadata: Metadata = { title: "Surfaces", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 const box = "grid min-h-24 min-w-36 flex-1 place-items-center rounded-[1.375rem] px-4 text-center font-bold";
 const tiles = "grid grid-cols-1 gap-5 min-[24rem]:grid-cols-2 sm:grid-cols-3";

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Art } from "@/components/art";
 import { C } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
-import { componentCount, componentGroups, pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
+import { componentCount, componentGroups } from "@/docs/site";
 
-export const metadata: Metadata = { title: "Introduction", description: pageAt("/docs").page.text };
+export const metadata = pageMeta("/docs");
 
 export default function IntroductionPage() {
   return (

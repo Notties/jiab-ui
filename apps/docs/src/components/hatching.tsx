@@ -4,6 +4,7 @@ import { HeartColorIcon, MusicColorIcon, StarColorIcon } from "@jiab-ui/react/ic
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Art } from "./art";
 import { Alive, jumpUp, Shout } from "./friend";
+import { useWords } from "./speak";
 
 const words = ["Jiab!", "เจี๊ยบ!"] as const;
 const layer = "absolute inset-0 w-full";
@@ -15,6 +16,7 @@ export function Hatching({ className, onJiab }: { className?: string; onJiab?: (
   const [presses, setPresses] = useState(0);
   const chick = useRef<HTMLSpanElement>(null);
   const play = useSound();
+  const say = useWords({ pet: "Pet the chick", open: "Open the egg" }, { pet: "ลูบหัวลูกเจี๊ยบ", open: "เปิดไข่" });
   useEffect(() => {
     const timer = setTimeout(() => setOut(true), 1300);
     return () => clearTimeout(timer);
@@ -26,7 +28,7 @@ export function Hatching({ className, onJiab }: { className?: string; onJiab?: (
     <div className={cn("relative aspect-[420/470]", className)}>
       <button
         type="button"
-        aria-label={out ? "Pet the chick" : "Open the egg"}
+        aria-label={out ? say.pet : say.open}
         onClick={() => {
           if (!out) play("crack");
           play("chirp", presses);

@@ -1,15 +1,14 @@
 import { Button, HeartIcon, IconButton, StarIcon, Tag } from "@jiab-ui/react";
 import { BellColorIcon } from "@jiab-ui/react/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { C } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { Example } from "@/components/example";
 import { LineIcons } from "@/components/line-icons";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/icons/line";
-export const metadata: Metadata = { title: "Line icons", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function LineIconsPage() {
   return (

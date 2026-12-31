@@ -5,11 +5,13 @@ import { themeNames, type ThemeName } from "@jiab-ui/tokens";
 import { useLayoutEffect, useRef } from "react";
 import { Hills } from "./hills";
 import { setLook, themeTitles, useLook } from "./look";
+import { useWords } from "./speak";
 
 /** Every theme as a tiny scene. Pressing one changes the site, and the chick jumps over there. */
 export function ThemeCards({ className }: { className?: string }) {
   const look = useLook();
   const play = useSound();
+  const name = useWords<string>("Themes", "ธีม");
   const box = useRef<HTMLDivElement>(null);
   const jumper = useRef<HTMLSpanElement>(null);
   const before = useRef<ThemeName>(undefined);
@@ -32,7 +34,7 @@ export function ThemeCards({ className }: { className?: string }) {
     box.current!.querySelector(`[data-spot="${look.theme}"]`)?.animate([{ scale: "1.14 0.8" }, { scale: "0.95 1.08", offset: 0.5 }, { scale: "1 1" }], { duration: 300, delay: duration - 10, easing: "ease-out" });
   }, [look.theme]);
   return (
-    <div ref={box} role="group" aria-label="Themes" className={cn("relative grid grid-cols-2 gap-x-3 gap-y-3.5 sm:grid-cols-3 sm:gap-x-4", className)}>
+    <div ref={box} role="group" aria-label={name} className={cn("relative grid grid-cols-2 gap-x-3 gap-y-3.5 sm:grid-cols-3 sm:gap-x-4", className)}>
       {themeNames.map((name, i) => {
         const on = look.theme === name;
         return (

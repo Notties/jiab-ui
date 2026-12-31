@@ -180,6 +180,17 @@ apps/docs            the site, made with Next.js
 | `bun run icons` | Makes the icons and SVG files again after a change of drawings |
 | `bun run art` | Makes the pictures of the site again |
 | `bun run props` | Makes the tables of props again |
+| `bun run share` | Draws the pictures for shared links and the app icons again. Needs Chrome |
+
+### Put the site online
+
+Tell the build where the site will live, so the sitemap, the shared links and the Thai and English home pages point to the right place:
+
+```bash
+SITE_URL=https://your-address.com bun run build
+```
+
+Vercel and AWS Amplify tell their own address, so there you only need `SITE_URL` for a domain of your own. The titles and descriptions come from `apps/docs/src/docs/site.ts` and `apps/docs/src/docs/seo.ts`.
 
 ## <img src="packages/ui/svg/sticker/wand.svg" width="30" height="30" alt="" align="center"> Contributing
 

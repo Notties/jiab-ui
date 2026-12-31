@@ -1,15 +1,14 @@
 import { ButtonLink } from "@jiab-ui/react";
 import { PopcornColorIcon } from "@jiab-ui/react/icons";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Doc, Prose } from "@/components/doc";
 import { MadeOf } from "@/components/made-of";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 import { moments } from "@/screens/cozy-party/night";
 import { Phone } from "@/screens/cozy-party/phone";
 
 const href = "/examples/cozy-party";
-export const metadata: Metadata = { title: "Cozy Party", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function CozyPartyPage() {
   return (

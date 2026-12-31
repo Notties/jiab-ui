@@ -1,15 +1,14 @@
 import { ButtonLink } from "@jiab-ui/react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Art } from "@/components/art";
 import { Doc } from "@/components/doc";
 import { MadeOf } from "@/components/made-of";
 import { moments } from "@/party/show";
 import { SideBySide } from "@/screens/gift-draw/side-by-side";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/examples/gift-draw";
-export const metadata: Metadata = { title: "Gift draw", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function GiftDrawPage() {
   return (

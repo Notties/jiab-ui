@@ -15,6 +15,7 @@
     "icons": "bun run --filter @jiab-ui/react icons",
     "art": "bun run --filter @jiab-ui/art build",
     "props": "bun run --filter docs props",
+    "share": "bun run --filter docs share",
     "typecheck": "bun run --filter \"*\" typecheck",
     "lint": "eslint .",
     "test": "bun test packages apps/docs/src",

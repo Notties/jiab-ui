@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Art } from "@/components/art";
 import { C, Code } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { Example } from "@/components/example";
 import { ThemeCards } from "@/components/theme-cards";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/docs/theming";
-export const metadata: Metadata = { title: "Theming", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function ThemingPage() {
   return (

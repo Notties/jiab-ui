@@ -1,7 +1,9 @@
 import { Breadcrumbs, ChevronLeftIcon, ChevronRightIcon, cn } from "@jiab-ui/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { siteAddress } from "@/docs/seo";
 import { pageAt, type Page } from "@/docs/site";
+import { Facts } from "./facts";
 import { Hills, NightSky } from "./hills";
 import { OnThisPage } from "./on-this-page";
 
@@ -17,8 +19,10 @@ export interface DocSection {
 export function Doc({ href, art, wide, intro, sections }: { href: string; art: ReactNode; wide?: boolean; intro?: ReactNode; sections: readonly DocSection[] }) {
   const { page, part, before, after } = pageAt(href);
   const top = part.id === "start" || part.id === "foundations" || part.id === "pages" || part.id === "examples" ? undefined : "/components";
+  const way = [{ name: "Jiab UI", href: "/" }, ...(top && href !== "/components" ? [{ name: "Components", href: "/components" }] : []), { name: page.title, href }];
   return (
     <div data-doc="" className={cn("grid grid-cols-1 gap-x-10", !wide && "xl:grid-cols-[minmax(0,1fr)_13rem]")}>
+      <Facts data={{ "@type": "BreadcrumbList", itemListElement: way.map(({ name, href }, i) => ({ "@type": "ListItem", position: i + 1, name, item: siteAddress + href })) }} />
       <article className="min-w-0">
         <header className="surface-sky relative isolate overflow-hidden rounded-[1.75rem] key px-5 pt-3 pb-24 [--lip-size:5px] sm:px-8 sm:pt-5 sm:pb-20">
           <NightSky className="-z-1" />

@@ -1,13 +1,12 @@
 import { Tag } from "@jiab-ui/react";
-import type { Metadata } from "next";
 import { Art } from "@/components/art";
 import { C, Code } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { Example } from "@/components/example";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/docs/typography";
-export const metadata: Metadata = { title: "Typography", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 const sizes = [
   { name: "text-title", px: 23, className: "text-title font-bold", use: "Titles of dialogs, drawers and panels" },

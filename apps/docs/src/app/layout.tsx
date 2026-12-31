@@ -5,10 +5,15 @@ import fredoka from "@fontsource-variable/fredoka/files/fredoka-latin-wght-norma
 import { defaultTheme, themes } from "@jiab-ui/tokens";
 import type { Metadata, Viewport } from "next";
 import { Providers } from "@/components/look";
+import { homeSeo, siteAddress } from "@/docs/seo";
 
 export const metadata: Metadata = {
   title: { default: "Jiab UI", template: "%s, Jiab UI" },
-  description: "Warm, round React components for small games and parties.",
+  description: homeSeo.en.text,
+  metadataBase: new URL(siteAddress),
+  applicationName: "Jiab UI",
+  // nothing about "index" here: that is the default, and the 404 page says no
+  robots: "max-image-preview:large",
 };
 
 export const viewport: Viewport = { themeColor: themes[defaultTheme].sky[0] };

@@ -2,6 +2,7 @@
 import { cn, prefersReducedMotion, useSound, type SoundName } from "@jiab-ui/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Art } from "./art";
+import { useWords } from "./speak";
 
 /** What everybody says: once in English and once in Thai. */
 const voices = {
@@ -14,6 +15,7 @@ const voices = {
   chick: { name: "chick", sound: "chirp", words: ["Jiab!", "เจี๊ยบ!"] },
 } as const satisfies Record<string, { name: string; sound: SoundName; words: readonly [string, string] }>;
 export type FriendName = keyof typeof voices;
+const thaiNames: Record<FriendName, string> = { otter: "นาก", gecko: "ตุ๊กแก", duck: "เป็ด", kitty: "แมว", elephant: "ช้าง", buffalo: "ควาย", chick: "ลูกเจี๊ยบ" };
 
 /** Down, up, and a soft landing. */
 export const hop: Keyframe[] = [
@@ -48,6 +50,7 @@ export function Shout({ children, thai, className }: { children: string; thai?: 
 
 /** Press one and it hops and says something. */
 export function Friend({ name, beat, eager, className }: { name: FriendName; beat?: number; eager?: boolean; className?: string }) {
+  const hello = useWords(`Say hello to the ${name}`, `ทักทาย${thaiNames[name]}`);
   const { sound, words } = voices[name];
   const [presses, setPresses] = useState(0);
   const [talking, setTalking] = useState(false);
@@ -64,7 +67,7 @@ export function Friend({ name, beat, eager, className }: { name: FriendName; bea
     <span className={cn("relative block", talking && "z-2", className)}>
       <button
         type="button"
-        aria-label={`Say hello to the ${name}`}
+        aria-label={hello}
         data-friend=""
         onClick={() => {
           play(sound, presses % 4);

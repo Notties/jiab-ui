@@ -1,12 +1,11 @@
 import { ButtonLink } from "@jiab-ui/react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Art } from "@/components/art";
 import { Doc, Prose } from "@/components/doc";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/examples/party-island";
-export const metadata: Metadata = { title: "Party island", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function PartyIslandPage() {
   return (

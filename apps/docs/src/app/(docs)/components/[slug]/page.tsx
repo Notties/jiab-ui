@@ -11,7 +11,8 @@ import { PropsTable } from "@/components/props-table";
 import { componentDocs } from "@/docs/components";
 import props from "@/docs/props.json";
 import { demoCode } from "@/docs/read-demo";
-import { componentGroups, pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
+import { componentGroups } from "@/docs/site";
 import { importLine } from "@/docs/snippet";
 import { Playground } from "@/play/playground";
 import { plays } from "@/play/plays";
@@ -27,8 +28,7 @@ export const generateStaticParams = () => Object.keys(componentDocs).map((slug) 
 export async function generateMetadata({ params }: PageProps<"/components/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   if (!Object.hasOwn(componentDocs, slug)) return {};
-  const { page } = pageAt(`/components/${slug}`);
-  return { title: page.title, description: page.text };
+  return pageMeta(`/components/${slug}`);
 }
 
 export default async function ComponentPage({ params }: PageProps<"/components/[slug]">) {

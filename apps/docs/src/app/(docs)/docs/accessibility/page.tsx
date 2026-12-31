@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Art } from "@/components/art";
 import { C } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/docs/accessibility";
-export const metadata: Metadata = { title: "Accessibility", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function AccessibilityPage() {
   return (

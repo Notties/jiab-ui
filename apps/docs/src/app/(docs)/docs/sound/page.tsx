@@ -1,15 +1,14 @@
 import { soundGroups, type SoundGroup } from "@jiab-ui/react";
-import type { Metadata } from "next";
 import { Art } from "@/components/art";
 import { C, Code } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { Example } from "@/components/example";
 import { SoundBoard, SoundSwitch } from "@/components/sound-board";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 import { soundGroupTitles } from "@/docs/sounds";
 
 const href = "/docs/sound";
-export const metadata: Metadata = { title: "Sound", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function SoundPage() {
   return (

@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "props": "bun run scripts/props.ts",
+    "share": "bun run scripts/share.ts",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

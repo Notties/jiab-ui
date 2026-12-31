@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Doc } from "@/components/doc";
 import { GroupArt } from "@/components/group-art";
 import { opened } from "@/components/opened";
 import { Preview } from "@/components/preview";
 import { componentDocs } from "@/docs/components";
-import { componentCount, componentGroups } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
+import { componentGroups } from "@/docs/site";
 
-export const metadata: Metadata = { title: "Components", description: `All ${componentCount} components of Jiab UI.` };
+export const metadata = pageMeta("/components");
 
 export default function ComponentsPage() {
   return (

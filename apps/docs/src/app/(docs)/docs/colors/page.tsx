@@ -1,14 +1,13 @@
 import { wrapNames, wraps } from "@jiab-ui/tokens";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Art } from "@/components/art";
 import { C, Code } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { colorRoles } from "@/docs/colors";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 
 const href = "/docs/colors";
-export const metadata: Metadata = { title: "Colors", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function ColorsPage() {
   return (

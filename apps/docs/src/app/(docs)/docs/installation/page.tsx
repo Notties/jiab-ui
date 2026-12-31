@@ -1,16 +1,15 @@
 import { Banner } from "@jiab-ui/react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Art } from "@/components/art";
 import { C, Code } from "@/components/code";
 import { Doc, Prose } from "@/components/doc";
 import { PropsTable } from "@/components/props-table";
 import props from "@/docs/props.json";
-import { pageAt } from "@/docs/site";
+import { pageMeta } from "@/docs/seo";
 import type { PropRow } from "../../../../../scripts/props";
 
 const href = "/docs/installation";
-export const metadata: Metadata = { title: "Installation", description: pageAt(href).page.text };
+export const metadata = pageMeta(href);
 
 export default function InstallationPage() {
   return (
