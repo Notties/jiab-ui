@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "@jiab-ui/tokens/themes.css";
+@import "@jiab-ui/tokens/tailwind.css";
+@import "@jiab-ui/react/styles.css";
+
+/* Tailwind skips node_modules, so point it at the library source */
+@source "../../../../packages/ui/src";
+@source "../../../../packages/party-map/src";
+/* the page of the cursors shows all of them, by name */
+@source inline("cursor-{default,pointer,text,vertical-text,help,context-menu,progress,wait,grab,grabbing,move,all-scroll,copy,alias,no-drop,not-allowed,crosshair,cell,zoom-in,zoom-out,col-resize,row-resize,ew-resize,ns-resize,nesw-resize,nwse-resize,n-resize,ne-resize,e-resize,se-resize,s-resize,sw-resize,w-resize,nw-resize}");
+
+/* What lives on the home page. Use these with `moving:`, so they stand still for people who want that.
+   Inline, so --beat and --trip come from the element itself */
+@theme inline {
+  --animate-breathe: home-breathe 3.4s ease-in-out var(--beat, 0s) infinite;
+  --animate-wink: home-wink 5.3s step-end var(--beat, 0s) infinite;
+  --animate-twinkle: home-twinkle 4.6s ease-in-out var(--beat, 0s) infinite;
+  --animate-drift: home-drift var(--trip, 120s) linear calc(var(--trip, 120s) / -2) infinite;
+  --animate-stroll: home-stroll 70s linear -9s infinite;
+  --animate-waddle: home-waddle 0.76s ease-in-out infinite;
+  --animate-letter: home-letter 0.62s both;
+  --animate-eager: home-eager 5s infinite;
+  --animate-wiggle: home-wiggle 5s 1.9s infinite;
+  --animate-sway: home-sway 5s ease-in-out infinite;
+  --animate-dance: home-dance 0.96s ease-in-out infinite;
+  --animate-show: home-show 13s infinite;
+  --animate-prize: home-prize 0.7s ease-out both;
+
+  @keyframes home-breathe { 50% { scale: 1.015 0.975; } }
+  @keyframes home-wink { 0% { opacity: 0; } 55% { opacity: 1; } 58% { opacity: 0; } 92% { opacity: 1; } 95%, 100% { opacity: 0; } }
+  @keyframes home-twinkle { 50% { opacity: 0.25; } }
+  @keyframes home-drift { from { translate: -100% 0; } to { translate: 100% 0; } }
+  @keyframes home-stroll { from { translate: -16rem 0; } to { translate: 100% 0; } }
+  /* one property with every step written out, so the graphics card can do it alone */
+  @keyframes home-waddle { 0%, 100% { transform: translateY(0) rotate(-5deg); } 25%, 75% { transform: translateY(-4px) rotate(0deg); } 50% { transform: translateY(0) rotate(5deg); } }
+  @keyframes home-letter {
+    0% { translate: 0 -1.4em; opacity: 0; animation-timing-function: ease-in; }
+    50% { translate: 0 0; scale: 1.14 0.8; opacity: 1; animation-timing-function: ease-out; }
+    74% { translate: 0 -0.06em; scale: 0.97 1.05; }
+    100% { translate: 0 0; scale: 1; }
+  }
+  @keyframes home-eager {
+    0%, 14%, 100% { translate: 0 0; scale: 1; animation-timing-function: ease-out; }
+    3% { scale: 1.09 0.88; animation-timing-function: ease-out; }
+    7% { translate: 0 -20%; scale: 0.96 1.05; animation-timing-function: ease-in; }
+    11% { translate: 0 0; scale: 1.07 0.92; animation-timing-function: ease-out; }
+  }
+  @keyframes home-wiggle { 0%, 12%, 100% { rotate: 0deg; } 2% { rotate: -6deg; } 5% { rotate: 6deg; } 8% { rotate: -4deg; } 10% { rotate: 3deg; } }
+  @keyframes home-prize {
+    0% { translate: 0 90%; scale: 0.3; }
+    55% { translate: 0 -26%; scale: 1.12; rotate: -8deg; }
+    80% { translate: 0 4%; scale: 0.97; rotate: 3deg; }
+  }
+  @keyframes home-sway { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+  @keyframes home-dance { 0%, 100% { transform: translateY(0) rotate(-7deg); } 25%, 75% { transform: translateY(-9%) rotate(0deg); } 50% { transform: translateY(0) rotate(7deg); } }
+  /* uses transform, because a card moves its picture with rotate and scale under the pointer */
+  @keyframes home-show {
+    0%, 9%, 100% { transform: none; animation-timing-function: ease-out; }
+    2% { transform: scale(1.08, 0.9); animation-timing-function: ease-out; }
+    4.5% { transform: translateY(-9%) rotate(-6deg) scale(0.97, 1.04); animation-timing-function: ease-in; }
+    7% { transform: scale(1.06, 0.94) rotate(2deg); animation-timing-function: ease-out; }
+  }
+}
+/* a part of the page you cannot see, see components/rest.tsx */
+[data-away] *,
+[data-away] *::before,
+[data-away] *::after {
+  animation-play-state: paused !important;
+}
+/* far away things stay behind a little while you scroll, where the browser can */
+@supports (animation-timeline: scroll()) {
+  .far {
+    @variant moving {
+      animation: home-far linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 45rem;
+    }
+  }
+}
+@keyframes home-far {
+  to {
+    translate: 0 7rem;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* popups are placed at the end of <body>: keep them above the page */
+.page-root {
+  isolation: isolate;
+}
+
+/* groups in the side menu open and close smoothly, where the browser can */
+@media (prefers-reduced-motion: no-preference) {
+  .fold {
+    interpolate-size: allow-keywords;
+  }
+  .fold::details-content {
+    block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 4px;
+    transition: block-size 0.24s ease-out, content-visibility 0.24s allow-discrete;
+  }
+  .fold[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* the lights go on or off in a circle around the button, see switchLights in components/look.tsx */
+[data-lights]::view-transition-old(root),
+[data-lights]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

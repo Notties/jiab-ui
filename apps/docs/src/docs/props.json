@@ -1,0 +1,5737 @@
+{
+ "Button": [
+  {
+   "name": "variant",
+   "type": "\"link\" | \"primary\" | \"coin\" | \"confirm\" | \"quiet\" | \"ink\" | \"danger\"",
+   "default": "\"primary\"",
+   "text": "What kind of action it is. The same color always means the same thing. `link` is underlined words, for a small extra."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "48, 56 or 68 px tall."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture or icon before the text."
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "text": "Keeps the name and the width, shows dots, ignores presses."
+  },
+  {
+   "name": "loadingLabel",
+   "type": "string",
+   "default": "\"working\"",
+   "text": "Read after the name while loading."
+  },
+  {
+   "name": "fullWidth",
+   "type": "boolean",
+   "text": "As wide as its place, for the bottom of a phone screen."
+  },
+  {
+   "name": "sound",
+   "type": "SoundName | false",
+   "default": "pressSound(variant)",
+   "text": "Which sound to play. By default `coin` for a coin button, `link` for underlined words and `tap` for the rest. `false` keeps it silent."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off. Say why right next to it."
+  },
+  {
+   "name": "onClick",
+   "type": "(event) => void",
+   "text": "What it does."
+  },
+  {
+   "name": "focusableWhenDisabled",
+   "type": "boolean",
+   "text": "Keeps it reachable with Tab, so people can find out why it is off."
+  }
+ ],
+ "ButtonLink": [
+  {
+   "name": "render",
+   "type": "ReactElement",
+   "text": "The link itself, such as `<Link href=\"/shop\" />`."
+  },
+  {
+   "name": "href",
+   "type": "string",
+   "text": "For a plain link, without `render`."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "48, 56 or 68 px tall."
+  },
+  {
+   "name": "fullWidth",
+   "type": "boolean",
+   "text": "As wide as its place, for the bottom of a phone screen."
+  },
+  {
+   "name": "variant",
+   "type": "\"link\" | \"primary\" | \"coin\" | \"confirm\" | \"quiet\" | \"ink\" | \"danger\"",
+   "default": "\"primary\"",
+   "text": "What kind of action it is. The same color always means the same thing. `link` is underlined words, for a small extra."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture or icon before the text."
+  },
+  {
+   "name": "sound",
+   "type": "false | \"link\" | \"type\" | \"pop\" | \"sort\" | \"coin\" | \"tap\" | \"pick\" | \"tab\" | \"tick\" | \"check\" | \"uncheck\" | \"on\" | \"off\" | \"erase\" | \"copy\" | \"send\" | \"snap\" | \"grab\" | \"drop\" | \"add\" | \"remove\" | \"page\" | \"open\" | \"close\" | \"tuck\" | \"slide\" | \"stow\" | \"unfold\" | \"fold\" | \"toast\" | \"bell\" | \"step\" | \"done\" | \"success\" | \"warning\" | \"no\" | \"shake\" | \"claim\" | \"reward\" | \"gift\" | \"confetti\" | \"sparkle\" | \"star\" | \"heart\" | \"level\" | \"drum\" | \"tada\" | \"count\" | \"go\" | \"tear\" | \"spin\" | \"boing\" | \"whistle\" | \"clap\" | \"scratch\" | \"dice\" | \"flip\" | \"bonk\" | \"chirp\" | \"cluck\" | \"quack\" | \"meow\" | \"woof\" | \"ribbit\" | \"hoot\" | \"buzz\" | \"crack\" | \"bubble\" | \"drip\" | \"splash\" | \"wind\"",
+   "default": "pressSound(variant)",
+   "text": "Which sound to play. By default `coin` for a coin button, `link` for underlined words and `tap` for the rest. `false` keeps it silent."
+  }
+ ],
+ "IconButton": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Spoken name. Always needed, because an icon alone says nothing."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The picture."
+  },
+  {
+   "name": "variant",
+   "type": "\"primary\" | \"coin\" | \"confirm\" | \"quiet\" | \"ink\" | \"danger\"",
+   "default": "\"quiet\"",
+   "text": "What kind of action it is."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "48, 56 or 68 px across."
+  },
+  {
+   "name": "pressed",
+   "type": "boolean",
+   "text": "Turns it into an on and off button."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "text": "Little number in the corner."
+  },
+  {
+   "name": "countLabel",
+   "type": "(count: number) => string",
+   "default": "(n) => `${n} new`",
+   "text": "How the number is read."
+  },
+  {
+   "name": "sound",
+   "type": "SoundName | false",
+   "default": "pressed === undefined ? \"tap\" : pressed ? \"off\" : \"on\"",
+   "text": "Which sound to play. By default `tap`, and `on` or `off` with `pressed`. `false` keeps it silent."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "onClick",
+   "type": "(event) => void",
+   "text": "What it does."
+  }
+ ],
+ "Tabs": [
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "default": "0",
+   "text": "The tab that is open at the start."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The open tab, when you keep it yourself."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new tab."
+  }
+ ],
+ "TabsList": [],
+ "Tab": [
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "Matches the `value` of its TabsPanel."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "A color icon above the word, for a bar of categories."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "text": "Little number in the corner."
+  },
+  {
+   "name": "countLabel",
+   "type": "(count: number) => string",
+   "default": "(n) => `${n} new`",
+   "text": "How the number is read."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns this tab off."
+  }
+ ],
+ "TabsPanel": [
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "Matches the `value` of its Tab."
+  }
+ ],
+ "Card": [
+  {
+   "name": "pile",
+   "type": "boolean",
+   "text": "Shows two more cards underneath."
+  }
+ ],
+ "CardArt": [
+  {
+   "name": "color",
+   "type": "\"stop\" | \"coin\" | \"go\" | \"common\" | \"special\" | \"rare\" | string",
+   "default": "\"common\"",
+   "text": "Background: a rarity, \"coin\", \"go\", \"stop\", or any CSS color."
+  },
+  {
+   "name": "pattern",
+   "type": "\"confetti\" | \"bands\" | \"rays\" | \"dots\" | \"stars\" | \"waves\" | \"stripes\" | \"checks\"",
+   "default": "\"bands\"",
+   "text": "What is drawn behind the picture, in a lighter shade of the color."
+  }
+ ],
+ "CardButton": [
+  {
+   "name": "picked",
+   "type": "boolean",
+   "required": true,
+   "text": "Whether it is chosen."
+  },
+  {
+   "name": "onPickedChange",
+   "type": "(picked: boolean) => void",
+   "text": "Called when it is pressed."
+  }
+ ],
+ "CardNumber": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What gets read, such as \"Level 7\"."
+  }
+ ],
+ "CardText": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What goes inside."
+  },
+  {
+   "name": "as",
+   "type": "\"h2\" | \"h3\" | \"h4\" | \"p\" | \"span\"",
+   "default": "\"p\"",
+   "text": "Which tag to use. A title is a heading, so give it the level that fits the page."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  }
+ ],
+ "CardTitle": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What goes inside."
+  },
+  {
+   "name": "as",
+   "type": "\"h2\" | \"h3\" | \"h4\" | \"p\" | \"span\"",
+   "default": "\"h3\"",
+   "text": "Which tag to use. A title is a heading, so give it the level that fits the page."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  }
+ ],
+ "Dialog": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The question, in a few words."
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "text": "Open or closed, when you keep it yourself."
+  },
+  {
+   "name": "defaultOpen",
+   "type": "boolean",
+   "text": "Open at the start."
+  },
+  {
+   "name": "onOpenChange",
+   "type": "(open: boolean) => void",
+   "text": "Called when it opens or closes."
+  },
+  {
+   "name": "trigger",
+   "type": "ReactElement",
+   "text": "The button that opens it. Focus goes back here afterwards."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "One picture or a small scene above the text."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One or two sentences. Read out when the dialog opens."
+  },
+  {
+   "name": "actions",
+   "type": "ReactNode",
+   "text": "Buttons. Wrap the ones that close it in DialogClose."
+  },
+  {
+   "name": "initialFocus",
+   "type": "RefObject | boolean | (() => HTMLElement)",
+   "text": "Where focus lands first. By default on the first button."
+  }
+ ],
+ "DialogClose": [
+  {
+   "name": "variant",
+   "type": "\"link\" | \"primary\" | \"coin\" | \"confirm\" | \"quiet\" | \"ink\" | \"danger\"",
+   "default": "\"quiet\"",
+   "text": "What kind of action it is. The same color always means the same thing. `link` is underlined words, for a small extra."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "text": "48, 56 or 68 px tall."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture or icon before the text."
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "text": "Keeps the name and the width, shows dots, ignores presses."
+  },
+  {
+   "name": "loadingLabel",
+   "type": "string",
+   "text": "Read after the name while loading."
+  },
+  {
+   "name": "fullWidth",
+   "type": "boolean",
+   "text": "As wide as its place, for the bottom of a phone screen."
+  },
+  {
+   "name": "sound",
+   "type": "SoundName | false",
+   "text": "Which sound to play. By default `coin` for a coin button, `link` for underlined words and `tap` for the rest. `false` keeps it silent."
+  }
+ ],
+ "ToastOptions": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What happened, in a few words."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One more line."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Picture on the left, instead of the bell, check or warning sign. `null` for only words."
+  },
+  {
+   "name": "tone",
+   "type": "\"plain\" | \"success\" | \"danger\"",
+   "default": "\"plain\"",
+   "text": "Success and danger show a sign, not only a color."
+  },
+  {
+   "name": "action",
+   "type": "{ label: string; onClick: () => void }",
+   "text": "One thing to do, such as Undo."
+  },
+  {
+   "name": "seconds",
+   "type": "number",
+   "default": "6",
+   "text": "The countdown waits while the player reads, hovers or focuses it. 0 keeps it open."
+  },
+  {
+   "name": "sound",
+   "type": "SoundName | false",
+   "text": "Another sound, or `false` for none. By default each `tone` has its own."
+  },
+  {
+   "name": "urgent",
+   "type": "boolean",
+   "text": "Interrupts the screen reader. Only for things that cannot wait."
+  }
+ ],
+ "Tag": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What goes inside."
+  },
+  {
+   "name": "variant",
+   "type": "\"stop\" | \"coin\" | \"go\" | \"common\" | \"special\" | \"rare\" | \"plain\"",
+   "default": "\"plain\"",
+   "text": "What it marks."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Special and rare bring their own stars, so color is never the only sign."
+  },
+  {
+   "name": "onRemove",
+   "type": "() => void",
+   "text": "Shows a remove button and is called when it is pressed."
+  },
+  {
+   "name": "removeLabel",
+   "type": "string",
+   "text": "Name of the remove button, such as \"Remove Fruit\"."
+  }
+ ],
+ "Tooltip": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The fact, in a word or two."
+  },
+  {
+   "name": "children",
+   "type": "ReactElement",
+   "required": true,
+   "text": "The button it explains."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One more line."
+  },
+  {
+   "name": "side",
+   "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+   "default": "\"top\"",
+   "text": "Where it opens. It flips by itself when there is no room."
+  }
+ ],
+ "Popover": [
+  {
+   "name": "trigger",
+   "type": "ReactElement",
+   "required": true,
+   "text": "The button that opens it. Focus goes back here afterwards."
+  },
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What it is about, in a word or two."
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "text": "Open or closed, when you keep it yourself."
+  },
+  {
+   "name": "defaultOpen",
+   "type": "boolean",
+   "text": "Open at the start."
+  },
+  {
+   "name": "onOpenChange",
+   "type": "(open: boolean) => void",
+   "text": "Called when it opens or closes."
+  },
+  {
+   "name": "titleHidden",
+   "type": "boolean",
+   "text": "Only reads the title out, and leaves out the close button next to it."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "Anything: a few words, a small form, a list."
+  },
+  {
+   "name": "side",
+   "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+   "default": "\"bottom\"",
+   "text": "Where it opens. It flips by itself when there is no room."
+  },
+  {
+   "name": "align",
+   "type": "\"start\" | \"center\" | \"end\"",
+   "default": "\"center\"",
+   "text": "Which edge of the button it lines up with."
+  },
+  {
+   "name": "closeLabel",
+   "type": "string",
+   "default": "\"Close\"",
+   "text": "Name of the close button."
+  }
+ ],
+ "PopoverClose": [
+  {
+   "name": "variant",
+   "type": "\"link\" | \"primary\" | \"coin\" | \"confirm\" | \"quiet\" | \"ink\" | \"danger\"",
+   "default": "\"quiet\"",
+   "text": "What kind of action it is. The same color always means the same thing. `link` is underlined words, for a small extra."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"sm\"",
+   "text": "48, 56 or 68 px tall."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture or icon before the text."
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "text": "Keeps the name and the width, shows dots, ignores presses."
+  },
+  {
+   "name": "loadingLabel",
+   "type": "string",
+   "text": "Read after the name while loading."
+  },
+  {
+   "name": "fullWidth",
+   "type": "boolean",
+   "text": "As wide as its place, for the bottom of a phone screen."
+  },
+  {
+   "name": "sound",
+   "type": "SoundName | false",
+   "text": "Which sound to play. By default `coin` for a coin button, `link` for underlined words and `tap` for the rest. `false` keeps it silent."
+  }
+ ],
+ "Loader": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "default": "\"Loading\"",
+   "text": "What is on its way. Shown under the egg, and read out."
+  },
+  {
+   "name": "labelHidden",
+   "type": "boolean",
+   "text": "Only reads the label out, for a place with little room."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "48, 88 or 144 px wide."
+  },
+  {
+   "name": "spots",
+   "type": "\"main\" | \"red\" | \"pink\" | \"orange\" | \"gold\" | \"green\" | \"blue\" | \"lilac\" | \"brown\" | \"tan\" | \"cream\" | \"steel\" | \"ice\"",
+   "default": "\"lilac\"",
+   "text": "Color of the spots on the egg. \"main\" follows the theme."
+  },
+  {
+   "name": "done",
+   "type": "boolean",
+   "text": "It is here: the chick comes out and stays."
+  },
+  {
+   "name": "doneLabel",
+   "type": "ReactNode",
+   "text": "Shown instead of the label when it is done."
+  },
+  {
+   "name": "sound",
+   "type": "SoundName | false",
+   "default": "\"chirp\"",
+   "text": "Which sound to play when it is done. `false` keeps it silent."
+  }
+ ],
+ "Label": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The words."
+  },
+  {
+   "name": "htmlFor",
+   "type": "string",
+   "text": "Id of the control it names. A press on the label goes there."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture before the words."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Adds a star. Put `required` on the control too, because that is what screen readers hear."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Says that it can stay empty. Pass your own word to translate it."
+  },
+  {
+   "name": "as",
+   "type": "\"label\" | \"span\"",
+   "default": "\"label\"",
+   "text": "A \"span\" names a group, which points back with `aria-labelledby`."
+  }
+ ],
+ "PasswordInput": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "shown",
+   "type": "boolean",
+   "text": "Whether the letters can be read, when you keep it yourself."
+  },
+  {
+   "name": "onShownChange",
+   "type": "(shown: boolean) => void",
+   "text": "Called when somebody presses the eye."
+  },
+  {
+   "name": "showLabel",
+   "type": "string",
+   "default": "\"Show password\"",
+   "text": "Name of the eye. It stays the same, and \"pressed\" says that it is on."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small icon at the start."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "optional",
+   "type": "string | boolean",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  },
+  {
+   "name": "labelInside",
+   "type": "boolean",
+   "text": "Puts the label in the field. It lies where the words go, and makes itself small on top once you type or pick something."
+  }
+ ],
+ "TextArea": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "text": "Stops typing at this many letters and shows how many are left."
+  },
+  {
+   "name": "leftLabel",
+   "type": "(left: number) => string",
+   "default": "(left) => `${left} left`",
+   "text": "Text of the counter."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  },
+  {
+   "name": "labelInside",
+   "type": "boolean",
+   "text": "Puts the label in the field. It lies where the words go, and makes itself small on top once you type or pick something."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "text": "The text at the start."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The text, when you keep it yourself."
+  },
+  {
+   "name": "rows",
+   "type": "number",
+   "default": "4",
+   "text": "Height at the start, in lines. It grows with the text."
+  }
+ ],
+ "TextInput": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small icon at the start."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "text": "Shows a counter such as 12/24. It does not cut the text, so you can explain what is too long."
+  },
+  {
+   "name": "end",
+   "type": "ReactNode",
+   "text": "Something small at the end, such as a unit or a round button."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  },
+  {
+   "name": "labelInside",
+   "type": "boolean",
+   "text": "Puts the label in the field. It lies where the words go, and makes itself small on top once you type or pick something."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "text": "The text at the start."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "type",
+   "type": "string",
+   "text": "Kind of text, such as \"email\" or \"search\"."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The text, when you keep it yourself."
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "text": "Shown while it is empty. Never the only label."
+  }
+ ],
+ "CodeInput": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "length",
+   "type": "number",
+   "default": "6",
+   "text": "How many cells."
+  },
+  {
+   "name": "groupAfter",
+   "type": "number",
+   "default": "3",
+   "text": "Draws a dash after this many cells. 0 for none."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "default": "\"\"",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "onComplete",
+   "type": "(value: string) => void",
+   "text": "Called when the last cell is filled."
+  },
+  {
+   "name": "normalize",
+   "type": "(text: string) => string",
+   "default": "normalizeCode",
+   "text": "Cleans what was typed or pasted. By default: big letters and digits only, and O becomes 0."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  }
+ ],
+ "Checkbox": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "A second line, read after the label."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Picture on the right."
+  },
+  {
+   "name": "onCheckedChange",
+   "type": "(checked: boolean) => void",
+   "text": "Called with on or off."
+  },
+  {
+   "name": "defaultChecked",
+   "type": "boolean",
+   "text": "On at the start."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "checked",
+   "type": "boolean",
+   "text": "On or off, when you keep it yourself."
+  }
+ ],
+ "ColorChoice": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "options",
+   "type": "readonly ColorOption[]",
+   "required": true,
+   "text": "What there is to pick from."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the group until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  }
+ ],
+ "OptionGroup": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the group until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it."
+  }
+ ],
+ "PictureChoice": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "options",
+   "type": "readonly PictureOption[]",
+   "required": true,
+   "text": "What there is to pick from."
+  },
+  {
+   "name": "columns",
+   "type": "number",
+   "default": "3",
+   "text": "How many side by side."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the group until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  }
+ ],
+ "RadioGroup": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "options",
+   "type": "readonly ChoiceOption[]",
+   "required": true,
+   "text": "What there is to pick from."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the group until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  }
+ ],
+ "Switch": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "defaultChecked",
+   "type": "boolean",
+   "text": "On at the start."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "checked",
+   "type": "boolean",
+   "text": "On or off, when you keep it yourself."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "A second line, read after the label."
+  },
+  {
+   "name": "onCheckedChange",
+   "type": "(checked: boolean) => void",
+   "text": "Called with on or off."
+  }
+ ],
+ "TileChoice": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "options",
+   "type": "readonly TileOption[]",
+   "required": true,
+   "text": "What there is to pick from."
+  },
+  {
+   "name": "columns",
+   "type": "number",
+   "default": "4",
+   "text": "How many side by side. Where there is no room for that many, fewer."
+  },
+  {
+   "name": "rows",
+   "type": "number",
+   "text": "Puts the tiles in this many rows that scroll sideways, for a long set. Used instead of `columns`."
+  },
+  {
+   "name": "words",
+   "type": "\"under\" | \"beside\" | \"hidden\"",
+   "default": "\"under\"",
+   "text": "Where the name goes: under the picture, beside it, or only for screen readers."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the group until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  }
+ ],
+ "ChoiceOption": [
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "What you get back when it is picked."
+  },
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What people read."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "A second line, read after the label."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Picture on the right."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  }
+ ],
+ "ColorOption": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Name of the color. Shown when it is picked, and read out."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "What you get back when it is picked."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "text": "Any CSS color. Without one the dot is white."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "A small picture in the dot, for a choice that is not a color, such as \"None\" or \"Its own\"."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  }
+ ],
+ "PictureOption": [
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The picture."
+  },
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What people read."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "What you get back when it is picked."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "text": "Background behind the picture. Any CSS color."
+  },
+  {
+   "name": "disabledReason",
+   "type": "string",
+   "text": "Why it is off, read after the name."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  }
+ ],
+ "TileOption": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What it is called. Read out, also when `words` is \"hidden\"."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "What you get back when it is picked."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "The picture. Leave it out for a tile with only its name, such as \"None\"."
+  },
+  {
+   "name": "group",
+   "type": "string",
+   "text": "Tiles with another group than the one before get a line between them."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  }
+ ],
+ "Slider": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "number",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: number) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "min",
+   "type": "number",
+   "default": "0",
+   "text": "Lowest value."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "100",
+   "text": "Highest value."
+  },
+  {
+   "name": "step",
+   "type": "number",
+   "default": "1",
+   "text": "How far one arrow key goes."
+  },
+  {
+   "name": "format",
+   "type": "(value: number) => string",
+   "default": "String",
+   "text": "Turns the number into words, for the bubble and for screen readers."
+  },
+  {
+   "name": "start",
+   "type": "ReactNode",
+   "text": "Icon at the low end."
+  },
+  {
+   "name": "end",
+   "type": "ReactNode",
+   "text": "Icon at the high end."
+  },
+  {
+   "name": "buttons",
+   "type": "boolean",
+   "text": "Puts a minus and a plus button at the ends, for one exact step. They take the place of the icons."
+  },
+  {
+   "name": "lessLabel",
+   "type": "string",
+   "default": "\"Less\"",
+   "text": "Name of the minus button."
+  },
+  {
+   "name": "moreLabel",
+   "type": "string",
+   "default": "\"More\"",
+   "text": "Name of the plus button."
+  },
+  {
+   "name": "showRange",
+   "type": "boolean",
+   "text": "Prints the lowest and highest value under the track."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  }
+ ],
+ "NumberInput": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "number",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: number) => void",
+   "text": "Called with the new number. An empty field keeps the last one."
+  },
+  {
+   "name": "min",
+   "type": "number",
+   "default": "0",
+   "text": "Lowest number."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "99",
+   "text": "Highest number."
+  },
+  {
+   "name": "step",
+   "type": "number",
+   "default": "1",
+   "text": "How much one press adds or takes. Hold Shift for ten times as much."
+  },
+  {
+   "name": "format",
+   "type": "Intl.NumberFormatOptions",
+   "text": "How the number is written, such as `{ style: \"currency\", currency: \"THB\" }`."
+  },
+  {
+   "name": "locale",
+   "type": "string",
+   "text": "Language of the number, such as \"th-TH\"."
+  },
+  {
+   "name": "lessLabel",
+   "type": "string",
+   "default": "\"One less\"",
+   "text": "Name of the minus button."
+  },
+  {
+   "name": "moreLabel",
+   "type": "string",
+   "default": "\"One more\"",
+   "text": "Name of the plus button."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  }
+ ],
+ "SearchInput": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What is searched, such as \"Search friends\". Read out, and shown while the field is empty."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "default": "\"\"",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the text on every key, and with \"\" when it is cleared."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "default": "<SearchIcon />",
+   "text": "A picture instead of the magnifying glass."
+  },
+  {
+   "name": "found",
+   "type": "string",
+   "text": "What was found, such as \"3 friends\". Shown at the end and read out when it changes."
+  },
+  {
+   "name": "clearLabel",
+   "type": "string",
+   "default": "\"Clear\"",
+   "text": "Name of the button that empties the field."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "default": "label",
+   "text": "Shown while it is empty. By default the label."
+  }
+ ],
+ "SortList": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the list, shown on top."
+  },
+  {
+   "name": "items",
+   "type": "readonly SortItem[]",
+   "text": "The items, in order, when you keep them yourself."
+  },
+  {
+   "name": "defaultItems",
+   "type": "readonly SortItem[]",
+   "default": "[]",
+   "text": "The items at the start."
+  },
+  {
+   "name": "onItemsChange",
+   "type": "(items: SortItem[]) => void",
+   "text": "Called with all items in their new order."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the list."
+  },
+  {
+   "name": "numbered",
+   "type": "boolean",
+   "text": "Writes 1, 2, 3 in front, for when the order means something."
+  },
+  {
+   "name": "labels",
+   "type": "{ move?, moved? }",
+   "text": "Every word it says, to translate it."
+  }
+ ],
+ "SortItem": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Tells the items apart."
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "Its name."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "A second line."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Picture on the left."
+  },
+  {
+   "name": "end",
+   "type": "ReactNode",
+   "text": "A number, a Tag or a small button before the grip."
+  }
+ ],
+ "Select": [
+  {
+   "name": "options",
+   "type": "readonly SelectOption[]",
+   "required": true,
+   "text": "What there is to pick from."
+  },
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "string | null",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string | null",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "default": "\"Pick one\"",
+   "text": "Shown while it is empty."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  },
+  {
+   "name": "labelInside",
+   "type": "boolean",
+   "text": "Puts the label in the field. It lies where the words go, and makes itself small on top once you type or pick something."
+  }
+ ],
+ "SelectOption": [
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "What you get back when it is picked."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Plain text, because typing a letter jumps to it."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Picture before the label."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  }
+ ],
+ "Combobox": [
+  {
+   "name": "options",
+   "type": "readonly SelectOption[]",
+   "required": true,
+   "text": "What there is to pick from."
+  },
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "string | null",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string | null",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string | null) => void",
+   "text": "Called with the value that is picked, and with null when the field is emptied."
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "default": "\"Type to search\"",
+   "text": "Shown while it is empty."
+  },
+  {
+   "name": "empty",
+   "type": "string",
+   "default": "\"Nothing found\"",
+   "text": "Shown when no option fits what was typed."
+  },
+  {
+   "name": "clearLabel",
+   "type": "string",
+   "default": "\"Clear\"",
+   "text": "Name of the button that empties the field."
+  },
+  {
+   "name": "openLabel",
+   "type": "string",
+   "default": "\"Show all\"",
+   "text": "Name of the arrow that opens the list."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  },
+  {
+   "name": "labelInside",
+   "type": "boolean",
+   "text": "Puts the label in the field. It lies where the words go, and makes itself small on top once you type or pick something."
+  }
+ ],
+ "DatePicker": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "popup",
+   "type": "boolean",
+   "text": "Shows a field with the day in it. The month opens under it when you press."
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "default": "\"Pick a day\"",
+   "text": "Words in the field while no day is picked. Only with `popup`."
+  },
+  {
+   "name": "value",
+   "type": "IsoDate | null",
+   "text": "A day as \"YYYY-MM-DD\"."
+  },
+  {
+   "name": "defaultValue",
+   "type": "IsoDate | null",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: IsoDate) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "min",
+   "type": "IsoDate | \"today\"",
+   "text": "Earliest day. Pass \"today\" to turn off past days."
+  },
+  {
+   "name": "max",
+   "type": "IsoDate",
+   "text": "Latest day."
+  },
+  {
+   "name": "isDayOff",
+   "type": "(day: IsoDate) => boolean",
+   "text": "Turns off single days, such as weekends."
+  },
+  {
+   "name": "locale",
+   "type": "string",
+   "default": "\"en-US\"",
+   "text": "Language of the month and day names, such as \"th-TH\"."
+  },
+  {
+   "name": "weekStartsOn",
+   "type": "0 | 1 | 6",
+   "text": "0 for Sunday, 1 for Monday."
+  },
+  {
+   "name": "labels",
+   "type": "{ previous?, next?, today? }",
+   "text": "Words for the buttons, to translate them."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Only with `popup`."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  },
+  {
+   "name": "labelInside",
+   "type": "boolean",
+   "text": "Puts the label in the field. It lies where the words go, and makes itself small on top once you type or pick something."
+  }
+ ],
+ "TimePicker": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "ClockTime | null",
+   "text": "A time as \"HH:MM\", such as \"18:30\"."
+  },
+  {
+   "name": "defaultValue",
+   "type": "ClockTime | null",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: ClockTime) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "step",
+   "type": "number",
+   "default": "5",
+   "text": "Minutes from one choice to the next."
+  },
+  {
+   "name": "min",
+   "type": "ClockTime",
+   "text": "Earliest time."
+  },
+  {
+   "name": "max",
+   "type": "ClockTime",
+   "text": "Latest time."
+  },
+  {
+   "name": "start",
+   "type": "ClockTime",
+   "default": "\"12:00\"",
+   "text": "Where the wheels stand while nothing is picked."
+  },
+  {
+   "name": "locale",
+   "type": "string",
+   "default": "\"en-US\"",
+   "text": "Language of the time, such as \"th-TH\". It also decides between 18:30 and 6:30 PM."
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "default": "\"Pick a time\"",
+   "text": "Shown while it is empty."
+  },
+  {
+   "name": "labels",
+   "type": "{ hour?, minute?, half?, done? }",
+   "text": "Words in the popup, to translate them."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  },
+  {
+   "name": "labelInside",
+   "type": "boolean",
+   "text": "Puts the label in the field. It lies where the words go, and makes itself small on top once you type or pick something."
+  }
+ ],
+ "Rating": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "text": "How many stars. Halves and the like only show with `readOnly`."
+  },
+  {
+   "name": "defaultValue",
+   "type": "number",
+   "default": "0",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: number) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "5",
+   "text": "How many there can be."
+  },
+  {
+   "name": "readOnly",
+   "type": "boolean",
+   "text": "Only shows how many there are, such as an average."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "default": "<StarColorIcon />",
+   "text": "Another picture than a star."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "28, 44 or 56 px for one star."
+  },
+  {
+   "name": "words",
+   "type": "readonly string[]",
+   "text": "What one, two, three and so on stand for. Shown next to the stars."
+  },
+  {
+   "name": "countLabel",
+   "type": "(value: number, max: number) => string",
+   "default": "(n, max) => `${n} of ${max}`",
+   "text": "How a number is read."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  }
+ ],
+ "PhotoInput": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "readonly File[]",
+   "text": "The pictures that are in."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(files: File[]) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "1",
+   "text": "How many pictures fit. With 1, a new picture takes the place of the old one."
+  },
+  {
+   "name": "maxSize",
+   "type": "number",
+   "text": "Largest file, in bytes."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "default": "<PictureColorIcon look=\"sticker\" />",
+   "text": "The picture in the empty frame."
+  },
+  {
+   "name": "labels",
+   "type": "{ add?, more?, change?, drop?, remove?, type?, size?, count? }",
+   "text": "Words on the control, to translate them."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Name for form submits."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "text": "Has to be filled in."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  }
+ ],
+ "NameList": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "readonly string[]",
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "readonly string[]",
+   "default": "[]",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(names: readonly string[]) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "text": "Most names."
+  },
+  {
+   "name": "maxLength",
+   "type": "number",
+   "default": "40",
+   "text": "Longest name, in letters. Longer ones are cut."
+  },
+  {
+   "name": "labels",
+   "type": "{ placeholder?, more?, count?, added?, addedMany?, repeated?, full?, removed?, remove? }",
+   "text": "Every word it shows or says, to translate it."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Submits one field per name."
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "text": "Id, for a label or a link elsewhere."
+  },
+  {
+   "name": "inputProps",
+   "type": "ComponentProps<\"input\">",
+   "text": "Anything else for the field inside."
+  },
+  {
+   "name": "hint",
+   "type": "ReactNode",
+   "text": "Shown under the field until there is an error."
+  },
+  {
+   "name": "error",
+   "type": "ReactNode",
+   "text": "What is wrong and how to fix it. Turns the field into its error look."
+  },
+  {
+   "name": "success",
+   "type": "ReactNode",
+   "text": "Good news, such as \"Found it\". Shown with a check."
+  },
+  {
+   "name": "optional",
+   "type": "boolean | string",
+   "text": "Marks the field as optional. Pass your own word to translate it."
+  }
+ ],
+ "NavBar": [
+  {
+   "name": "brand",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Logo and name, usually a link to the first page."
+  },
+  {
+   "name": "links",
+   "type": "readonly LinkItem[]",
+   "required": true,
+   "text": "Two to six pages."
+  },
+  {
+   "name": "current",
+   "type": "string",
+   "text": "The `href` of the page you are on."
+  },
+  {
+   "name": "actions",
+   "type": "ReactNode",
+   "text": "One or two buttons on the right. On a narrow bar they move into the menu."
+  },
+  {
+   "name": "sticky",
+   "type": "boolean",
+   "text": "Stays on top while the page scrolls."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "default": "\"Main\"",
+   "text": "Name of the navigation, for screen readers."
+  },
+  {
+   "name": "menuLabel",
+   "type": "string",
+   "default": "\"Menu\"",
+   "text": "Name of the menu button."
+  },
+  {
+   "name": "linkAs",
+   "type": "ElementType",
+   "default": "\"a\"",
+   "text": "Your router's link, such as `Link` from next/link. A plain <a> by default."
+  }
+ ],
+ "Drawer": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What is inside, in a word or two."
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "text": "Open or closed, when you keep it yourself."
+  },
+  {
+   "name": "defaultOpen",
+   "type": "boolean",
+   "text": "Open at the start."
+  },
+  {
+   "name": "onOpenChange",
+   "type": "(open: boolean) => void",
+   "text": "Called when it opens or closes."
+  },
+  {
+   "name": "trigger",
+   "type": "ReactElement",
+   "text": "The button that opens it. Focus goes back here afterwards."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One line under the title. Read out when the drawer opens."
+  },
+  {
+   "name": "side",
+   "type": "\"bottom\" | \"left\" | \"right\"",
+   "default": "\"right\"",
+   "text": "The edge it comes from."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "What goes inside."
+  },
+  {
+   "name": "actions",
+   "type": "ReactNode",
+   "text": "Buttons that stay in view at the bottom. Wrap the ones that close it in DrawerClose."
+  },
+  {
+   "name": "closeLabel",
+   "type": "string",
+   "default": "\"Close\"",
+   "text": "Name of the close button."
+  }
+ ],
+ "DrawerClose": [
+  {
+   "name": "variant",
+   "type": "\"link\" | \"primary\" | \"coin\" | \"confirm\" | \"quiet\" | \"ink\" | \"danger\"",
+   "default": "\"quiet\"",
+   "text": "What kind of action it is. The same color always means the same thing. `link` is underlined words, for a small extra."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "text": "48, 56 or 68 px tall."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture or icon before the text."
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "text": "Keeps the name and the width, shows dots, ignores presses."
+  },
+  {
+   "name": "loadingLabel",
+   "type": "string",
+   "text": "Read after the name while loading."
+  },
+  {
+   "name": "fullWidth",
+   "type": "boolean",
+   "text": "As wide as its place, for the bottom of a phone screen."
+  },
+  {
+   "name": "sound",
+   "type": "SoundName | false",
+   "text": "Which sound to play. By default `coin` for a coin button, `link` for underlined words and `tap` for the rest. `false` keeps it silent."
+  }
+ ],
+ "Menu": [
+  {
+   "name": "trigger",
+   "type": "ReactElement",
+   "required": true,
+   "text": "The button that opens it."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "MenuItem, MenuLink, MenuChoice, MenuSwitch, MenuGroup and MenuDivider."
+  },
+  {
+   "name": "side",
+   "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+   "default": "\"bottom\"",
+   "text": "Where it opens. It flips by itself when there is no room."
+  },
+  {
+   "name": "align",
+   "type": "\"start\" | \"center\" | \"end\"",
+   "default": "\"start\"",
+   "text": "Which edge of the button it lines up with."
+  },
+  {
+   "name": "defaultOpen",
+   "type": "boolean",
+   "text": "Starts open. For a menu that is only loaded after a press on its button."
+  }
+ ],
+ "MenuChoice": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Small heading above the choices."
+  },
+  {
+   "name": "options",
+   "type": "readonly { value: string; label: string; icon?: ReactNode }[]",
+   "required": true,
+   "text": "What there is to pick from."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "The value, when you keep it yourself."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string) => void",
+   "required": true,
+   "text": "Called with the new value."
+  }
+ ],
+ "MenuDivider": [],
+ "MenuGroup": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Small heading above the group, read before its items."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What goes inside."
+  }
+ ],
+ "MenuItem": [
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture before the text."
+  },
+  {
+   "name": "danger",
+   "type": "boolean",
+   "text": "For things that remove or end something. Put it last."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "onClick",
+   "type": "(event) => void",
+   "text": "What it does. The menu closes afterwards."
+  }
+ ],
+ "MenuLink": [
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture before the text."
+  },
+  {
+   "name": "render",
+   "type": "ReactElement",
+   "text": "The link itself, such as `<Link href=\"/help\" />`."
+  }
+ ],
+ "MenuSwitch": [
+  {
+   "name": "checked",
+   "type": "boolean",
+   "required": true,
+   "text": "On or off."
+  },
+  {
+   "name": "onCheckedChange",
+   "type": "(checked: boolean) => void",
+   "required": true,
+   "text": "Called with on or off."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What goes inside."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture before the text."
+  }
+ ],
+ "Breadcrumbs": [
+  {
+   "name": "items",
+   "type": "readonly { label: string; href?: string }[]",
+   "required": true,
+   "text": "From the first page to this one, each with a small `icon` if you like. The last one is the page you are on, so it is not a link."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "default": "\"Breadcrumbs\"",
+   "text": "Name of the navigation, for screen readers."
+  },
+  {
+   "name": "linkAs",
+   "type": "ElementType",
+   "default": "\"a\"",
+   "text": "Your router's link, such as `Link` from next/link. A plain <a> by default."
+  }
+ ],
+ "Pagination": [
+  {
+   "name": "page",
+   "type": "number",
+   "required": true,
+   "text": "The page you are on. The first one is 1."
+  },
+  {
+   "name": "total",
+   "type": "number",
+   "required": true,
+   "text": "How many pages there are."
+  },
+  {
+   "name": "onPageChange",
+   "type": "(page: number) => void",
+   "text": "For pages that change in place."
+  },
+  {
+   "name": "href",
+   "type": "string",
+   "text": "For real pages. `{page}` becomes the number: \"/shop?page={page}\"."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "default": "\"Pages\"",
+   "text": "Name of the navigation, for screen readers."
+  },
+  {
+   "name": "previousLabel",
+   "type": "string",
+   "default": "\"Previous page\"",
+   "text": "Name of the back arrow."
+  },
+  {
+   "name": "nextLabel",
+   "type": "string",
+   "default": "\"Next page\"",
+   "text": "Name of the forward arrow."
+  },
+  {
+   "name": "pageLabel",
+   "type": "(page: number) => string",
+   "default": "(n) => `Page ${n}`",
+   "text": "Name of one button."
+  },
+  {
+   "name": "summary",
+   "type": "(page: number, total: number) => string",
+   "default": "(page, total) => `${page} of ${total}`",
+   "text": "What a narrow one shows between the arrows."
+  },
+  {
+   "name": "linkAs",
+   "type": "ElementType",
+   "default": "\"a\"",
+   "text": "Your router's link, such as `Link` from next/link. A plain <a> by default."
+  }
+ ],
+ "Footer": [
+  {
+   "name": "brand",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Logo and name."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One or two sentences under the name."
+  },
+  {
+   "name": "groups",
+   "type": "readonly FooterGroup[]",
+   "default": "[]",
+   "text": "Lists of links, each with a title."
+  },
+  {
+   "name": "end",
+   "type": "ReactNode",
+   "text": "The last line, such as the copyright."
+  },
+  {
+   "name": "flat",
+   "type": "boolean",
+   "text": "Without its own edge and corners, for a page that ends in one wide band."
+  },
+  {
+   "name": "linkAs",
+   "type": "ElementType",
+   "default": "\"a\"",
+   "text": "Your router's link, such as `Link` from next/link. A plain <a> by default."
+  }
+ ],
+ "FooterGroup": [
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "The heading of the list."
+  },
+  {
+   "name": "links",
+   "type": "readonly LinkItem[]",
+   "required": true,
+   "text": "The pages in this list."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture before the title."
+  }
+ ],
+ "Banner": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The message, in one sentence."
+  },
+  {
+   "name": "tone",
+   "type": "\"danger\" | \"success\" | \"warning\" | \"info\"",
+   "default": "\"info\"",
+   "text": "How serious it is. Each one has its own sign."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One or two sentences."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "A picture instead of the icon."
+  },
+  {
+   "name": "action",
+   "type": "ReactNode",
+   "text": "One small Button or ButtonLink."
+  },
+  {
+   "name": "onClose",
+   "type": "() => void",
+   "text": "Shows a close button. Called when the banner has folded away."
+  },
+  {
+   "name": "closeLabel",
+   "type": "string",
+   "default": "\"Close\"",
+   "text": "Name of the close button."
+  },
+  {
+   "name": "announce",
+   "type": "boolean",
+   "text": "For a banner that appears later: it drops in with a sound and is read out. Leave it off for one that is there from the start."
+  }
+ ],
+ "Accordion": [
+  {
+   "name": "defaultValue",
+   "type": "string[]",
+   "text": "The items that are open at the start."
+  },
+  {
+   "name": "value",
+   "type": "string[]",
+   "text": "The open items, when you keep them yourself."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(value: string[]) => void",
+   "text": "Called with the open items."
+  },
+  {
+   "name": "multiple",
+   "type": "boolean",
+   "text": "Lets several stay open at once."
+  }
+ ],
+ "AccordionItem": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The question."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Small picture before it."
+  },
+  {
+   "name": "as",
+   "type": "\"h2\" | \"h3\" | \"h4\"",
+   "default": "\"h3\"",
+   "text": "Heading level, so it fits the page around it."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Keeps it closed."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "Name of the item, used in `defaultValue`."
+  }
+ ],
+ "List": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "The rows, each one a ListRow."
+  }
+ ],
+ "ListRow": [
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "The name."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Picture on the left: an icon, a small drawing or an Avatar."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "A second line."
+  },
+  {
+   "name": "end",
+   "type": "ReactNode",
+   "text": "A number, a Tag, an Avatar or a small button on the right."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "More under the two lines, such as who won it."
+  },
+  {
+   "name": "yours",
+   "type": "boolean",
+   "text": "The row that is about the reader."
+  },
+  {
+   "name": "size",
+   "type": "\"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "`lg` is for a few big choices, such as two ways to start."
+  },
+  {
+   "name": "onClick",
+   "type": "(event) => void",
+   "text": "Makes the whole row a button."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Turns it off."
+  },
+  {
+   "name": "render",
+   "type": "ReactElement",
+   "text": "A link instead of a button, such as `<Link href=\"/prizes/tv\" />`."
+  }
+ ],
+ "QrCode": [
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "The link or text inside. Shorter is easier to scan. Up to 2,331 bytes."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What it does, such as \"Scan to join\". Read out."
+  }
+ ],
+ "Table": [
+  {
+   "name": "caption",
+   "type": "string",
+   "required": true,
+   "text": "Says what the table is about. Written on the awning, or only read out with `captionHidden`."
+  },
+  {
+   "name": "columns",
+   "type": "readonly TableColumn<T>[]",
+   "required": true,
+   "text": "The first column names the row."
+  },
+  {
+   "name": "rows",
+   "type": "readonly T[]",
+   "required": true,
+   "text": "The things to compare."
+  },
+  {
+   "name": "rowKey",
+   "type": "(row: T) => string | number",
+   "required": true,
+   "text": "Something that is different for every row, such as its id."
+  },
+  {
+   "name": "captionHidden",
+   "type": "boolean",
+   "text": "Only reads the caption out, and takes the awning down."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Picture before the caption."
+  },
+  {
+   "name": "end",
+   "type": "ReactNode",
+   "text": "Something small at the other end of the awning, such as a Tag or a button."
+  },
+  {
+   "name": "rowArt",
+   "type": "(row: T) => ReactNode",
+   "text": "Picture before the name of a row: an icon, a small drawing or an Avatar."
+  },
+  {
+   "name": "defaultSort",
+   "type": "{ key: string; down?: boolean }",
+   "text": "The column it is sorted by at the start."
+  },
+  {
+   "name": "empty",
+   "type": "ReactNode",
+   "text": "Shown when there are no rows, such as an EmptyState."
+  }
+ ],
+ "TableColumn": [
+  {
+   "name": "key",
+   "type": "string",
+   "required": true,
+   "text": "Name of the field in a row."
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "Shown on top of the column."
+  },
+  {
+   "name": "cell",
+   "type": "(row: T) => ReactNode",
+   "text": "What the cell shows. By default the value of `row[key]`."
+  },
+  {
+   "name": "sort",
+   "type": "true | ((row: T) => SortValue)",
+   "text": "Lets people sort by this column. `true` uses `row[key]`."
+  },
+  {
+   "name": "align",
+   "type": "\"start\" | \"end\"",
+   "text": "Use \"end\" for numbers."
+  }
+ ],
+ "Carousel": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What people look through, such as \"Photos of the party\". Read out, not shown."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The slides, each one a child: a picture, a Card, anything."
+  },
+  {
+   "name": "index",
+   "type": "number",
+   "text": "The slide in view, when you keep it yourself. The first one is 0."
+  },
+  {
+   "name": "defaultIndex",
+   "type": "number",
+   "default": "0",
+   "text": "The slide in view at the start."
+  },
+  {
+   "name": "onIndexChange",
+   "type": "(index: number) => void",
+   "text": "Called with the slide that comes into view."
+  },
+  {
+   "name": "peek",
+   "type": "boolean",
+   "text": "Shows a bit of the slides next to it, so people see that there is more."
+  },
+  {
+   "name": "loop",
+   "type": "boolean",
+   "text": "Goes on to the first one after the last, and back. For the arrows only."
+  },
+  {
+   "name": "previousLabel",
+   "type": "string",
+   "default": "\"Previous\"",
+   "text": "Name of the back arrow."
+  },
+  {
+   "name": "nextLabel",
+   "type": "string",
+   "default": "\"Next\"",
+   "text": "Name of the forward arrow."
+  },
+  {
+   "name": "placeLabel",
+   "type": "(place: number, total: number) => string",
+   "default": "(n, total) => `${n} of ${total}`",
+   "text": "How a place is written and read."
+  }
+ ],
+ "BarChart": [
+  {
+   "name": "labels",
+   "type": "readonly string[]",
+   "required": true,
+   "text": "What stands under the bars."
+  },
+  {
+   "name": "series",
+   "type": "readonly ChartSeries[]",
+   "required": true,
+   "text": "The numbers. One to three series read well as bars."
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "What the chart shows, in one short sentence."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "text": "Height of the drawing in pixels."
+  },
+  {
+   "name": "tableLabel",
+   "type": "string",
+   "text": "Name of the button that shows the numbers as a table."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One more line, such as the period or where the numbers come from."
+  },
+  {
+   "name": "format",
+   "type": "(value: number) => string",
+   "default": "(n) => n.toLocaleString(\"en-US\")",
+   "text": "How a number is written, such as \"120 baht\"."
+  }
+ ],
+ "LineChart": [
+  {
+   "name": "labels",
+   "type": "readonly string[]",
+   "required": true,
+   "text": "What stands under the bars."
+  },
+  {
+   "name": "series",
+   "type": "readonly ChartSeries[]",
+   "required": true,
+   "text": "The numbers. One to three series read well as bars."
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "What the chart shows, in one short sentence."
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "text": "Height of the drawing in pixels."
+  },
+  {
+   "name": "tableLabel",
+   "type": "string",
+   "text": "Name of the button that shows the numbers as a table."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One more line, such as the period or where the numbers come from."
+  },
+  {
+   "name": "format",
+   "type": "(value: number) => string",
+   "default": "(n) => n.toLocaleString(\"en-US\")",
+   "text": "How a number is written, such as \"120 baht\"."
+  }
+ ],
+ "PieChart": [
+  {
+   "name": "parts",
+   "type": "readonly ChartPart[]",
+   "required": true,
+   "text": "The parts of the whole. The five biggest get a color, the rest go together."
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "What the chart shows, in one short sentence."
+  },
+  {
+   "name": "totalLabel",
+   "type": "string",
+   "text": "Under the sum in the middle, such as \"votes\"."
+  },
+  {
+   "name": "otherLabel",
+   "type": "string",
+   "default": "\"Other\"",
+   "text": "Name for everything after the five biggest."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One more line, such as the period or where the numbers come from."
+  },
+  {
+   "name": "format",
+   "type": "(value: number) => string",
+   "default": "(n) => n.toLocaleString(\"en-US\")",
+   "text": "How a number is written, such as \"120 baht\"."
+  }
+ ],
+ "ChartPart": [
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "What it is."
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "required": true,
+   "text": "How much of it. Not a percentage, the chart works that out."
+  },
+  {
+   "name": "color",
+   "type": "1 | 5 | 4 | 2 | 3",
+   "text": "By default the next one in line."
+  }
+ ],
+ "ChartSeries": [
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "What the numbers are, such as \"Cats\"."
+  },
+  {
+   "name": "values",
+   "type": "readonly (number | null)[]",
+   "required": true,
+   "text": "One number for every label. `null` where nobody knows it."
+  },
+  {
+   "name": "color",
+   "type": "1 | 5 | 4 | 2 | 3",
+   "text": "By default the next one in line. Give it one of its own, and it keeps that when others come and go."
+  }
+ ],
+ "Progress": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the control. Always needed."
+  },
+  {
+   "name": "value",
+   "type": "number | null",
+   "required": true,
+   "text": "How far it is. `null` when nobody knows."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "100",
+   "text": "The value when it is done."
+  },
+  {
+   "name": "valueText",
+   "type": "string",
+   "text": "What is shown and read, such as \"3 of 5 gifts\". A percentage by default."
+  },
+  {
+   "name": "waitingText",
+   "type": "string",
+   "default": "\"Working\"",
+   "text": "Shown instead of the value while it is not known."
+  }
+ ],
+ "Skeleton": [
+  {
+   "name": "shape",
+   "type": "\"circle\" | \"line\" | \"box\"",
+   "default": "\"line\"",
+   "text": "A line of text, a picture, or a face. Size it with a class."
+  }
+ ],
+ "SkeletonGroup": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What goes inside."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "default": "\"Loading\"",
+   "text": "The one sentence that is read, such as \"Loading Mali\"."
+  }
+ ],
+ "EmptyState": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What is missing, in a few words."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "A picture on top."
+  },
+  {
+   "name": "as",
+   "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+   "default": "\"h3\"",
+   "text": "Heading level, so it fits the page around it."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "Why it is empty and what to do next."
+  },
+  {
+   "name": "actions",
+   "type": "ReactNode",
+   "text": "One or two buttons."
+  }
+ ],
+ "Cursor": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "The part of the page that gets the cursors. Leave it out for the whole page."
+  },
+  {
+   "name": "tone",
+   "type": "\"main\" | \"red\" | \"pink\" | \"orange\" | \"gold\" | \"green\" | \"blue\" | \"lilac\" | \"brown\" | \"tan\" | \"cream\" | \"steel\" | \"ice\"",
+   "default": "\"gold\"",
+   "text": "The color of the arrow and the hands. \"main\" follows the theme."
+  },
+  {
+   "name": "look",
+   "type": "\"plain\" | \"chick\"",
+   "default": "\"chick\"",
+   "text": "`chick` has a small face on the arrow, `plain` has none."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "26, 32 or 48 px. Large helps on a big screen, and people who lose sight of a small one."
+  },
+  {
+   "name": "sparks",
+   "type": "boolean",
+   "text": "A few stars jump out where you press. Off with reduced motion."
+  }
+ ],
+ "CursorPicture": [
+  {
+   "name": "name",
+   "type": "\"progress\" | \"text\" | \"copy\" | \"grab\" | \"move\" | \"default\" | \"pointer\" | \"vertical-text\" | \"help\" | \"context-menu\" | \"wait\" | \"grabbing\" | \"all-scroll\" | \"alias\" | \"no-drop\" | \"not-allowed\" | \"crosshair\" | \"cell\" | \"zoom-in\" | \"zoom-out\" | \"col-resize\" | \"row-resize\" | \"ew-resize\" | \"ns-resize\" | \"nesw-resize\" | \"nwse-resize\" | \"n-resize\" | \"ne-resize\" | \"e-resize\" | \"se-resize\" | \"s-resize\" | \"sw-resize\" | \"w-resize\" | \"nw-resize\"",
+   "required": true,
+   "text": "Which cursor, by its name in CSS."
+  },
+  {
+   "name": "look",
+   "type": "\"plain\" | \"chick\"",
+   "default": "\"chick\"",
+   "text": "`chick` has a small face on the arrow, `plain` has none."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "text": "Read out loud. Leave it out when the text next to the icon says the same."
+  },
+  {
+   "name": "tone",
+   "type": "\"main\" | \"red\" | \"pink\" | \"orange\" | \"gold\" | \"green\" | \"blue\" | \"lilac\" | \"brown\" | \"tan\" | \"cream\" | \"steel\" | \"ice\"",
+   "text": "Changes the main color of the icon. \"main\" follows the theme."
+  }
+ ],
+ "Avatar": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The picture. Decorative: the name belongs next to it."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "\"var(--jiab-common)\"",
+   "text": "Background of the circle. Any CSS color."
+  }
+ ],
+ "AvatarGroup": [
+  {
+   "name": "people",
+   "type": "readonly { name: string; art: ReactNode; color?: string }[]",
+   "required": true,
+   "text": "Who is in it. Their names are read out."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "4",
+   "text": "How many faces to show."
+  },
+  {
+   "name": "total",
+   "type": "number",
+   "default": "people.length",
+   "text": "How many there are, when `people` is only the first few of them."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "Words next to the faces, such as \"38 of 100 are here\". Read instead of the names."
+  }
+ ],
+ "TopBar": [
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "A name, such as the party."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One small line, such as \"Gift chain, 2 of 6\"."
+  },
+  {
+   "name": "start",
+   "type": "ReactNode",
+   "text": "Avatar or picture on the left."
+  },
+  {
+   "name": "end",
+   "type": "ReactNode",
+   "text": "One or two icon buttons on the right."
+  }
+ ],
+ "Ticket": [
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Picture on the stub."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What the number is for."
+  },
+  {
+   "name": "number",
+   "type": "string",
+   "required": true,
+   "text": "The number, as text, so 04 keeps its zero."
+  },
+  {
+   "name": "tag",
+   "type": "ReactNode",
+   "text": "A Tag on the right, such as \"In\" or \"Given\"."
+  }
+ ],
+ "StageCard": [
+  {
+   "name": "drawer",
+   "type": "StagePerson",
+   "required": true,
+   "text": "Who draws, on the left."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The jar, then the box."
+  },
+  {
+   "name": "owner",
+   "type": "StagePerson | null",
+   "text": "Whose gift it is. Leave it out while nobody knows."
+  },
+  {
+   "name": "number",
+   "type": "string | null",
+   "text": "Shown on the box, such as \"05\"."
+  },
+  {
+   "name": "shaking",
+   "type": "boolean",
+   "text": "Rattles the picture in the middle."
+  },
+  {
+   "name": "labels",
+   "type": "{ draws?, gets?, owner?, brings?, gives?, who?, number? }",
+   "text": "Every word it shows, to translate it."
+  }
+ ],
+ "StagePerson": [
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Their name."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Their picture."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "text": "Background of the circle. Any CSS color."
+  }
+ ],
+ "NameRoller": [
+  {
+   "name": "names",
+   "type": "readonly string[]",
+   "required": true,
+   "text": "Everybody who can win."
+  },
+  {
+   "name": "winner",
+   "type": "string | null",
+   "text": "Who it stops on. Decide it before rolling: the roller only shows it."
+  },
+  {
+   "name": "rolling",
+   "type": "boolean",
+   "text": "Starts the roll. Set it back to false in `onDone`."
+  },
+  {
+   "name": "onDone",
+   "type": "() => void",
+   "text": "Called once when it lands. To stop early, set `rolling` to false."
+  },
+  {
+   "name": "duration",
+   "type": "number",
+   "default": "3400",
+   "text": "Milliseconds."
+  },
+  {
+   "name": "announce",
+   "type": "((winner: string) => string) | false",
+   "default": "(name) => name",
+   "text": "What a screen reader hears when it lands. `false` when the page says it already."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "Little ticks while it rolls."
+  }
+ ],
+ "StepList": [
+  {
+   "name": "steps",
+   "type": "readonly StepItem[]",
+   "required": true,
+   "text": "The steps, in order."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Name of the list, read before it."
+  },
+  {
+   "name": "doneLabel",
+   "type": "string",
+   "default": "\"done\"",
+   "text": "Read after a finished step."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A note for every step, a little higher each time."
+  }
+ ],
+ "StepItem": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What happens."
+  },
+  {
+   "name": "state",
+   "type": "\"todo\" | \"now\" | \"done\"",
+   "required": true,
+   "text": "Done, happening now, or still to come."
+  },
+  {
+   "name": "note",
+   "type": "ReactNode",
+   "text": "A second line."
+  }
+ ],
+ "InviteCard": [
+  {
+   "name": "link",
+   "type": "string",
+   "required": true,
+   "text": "The link people open. It is in the QR code, and it is what gets copied."
+  },
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What the code is for, such as \"Room code\"."
+  },
+  {
+   "name": "code",
+   "type": "string",
+   "required": true,
+   "text": "The code people type by hand, such as \"LEAF-94\"."
+  },
+  {
+   "name": "message",
+   "type": "string",
+   "default": "link",
+   "text": "Text to copy instead of the link alone, such as a whole invitation."
+  },
+  {
+   "name": "labels",
+   "type": "{ copy?, copied?, failed?, scan? }",
+   "text": "Every word it shows or says, to translate it."
+  }
+ ],
+ "GiftBox": [
+  {
+   "name": "shape",
+   "type": "\"cube\" | \"wide\" | \"tall\" | \"round\"",
+   "default": "\"cube\"",
+   "text": "The shape of the box."
+  },
+  {
+   "name": "paper",
+   "type": "WrapName",
+   "default": "\"rose\"",
+   "text": "The paper around it."
+  },
+  {
+   "name": "ribbon",
+   "type": "WrapName",
+   "default": "ribbons[paper]",
+   "text": "The ribbon and the bow. By default one that shows on the paper."
+  },
+  {
+   "name": "sticker",
+   "type": "ReactNode",
+   "text": "A color icon stuck on the front."
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "text": "Lifts the lid, with the sound of paper."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "text": "Read out. Leave it out when the words next to it say the same."
+  }
+ ],
+ "GiftPair": [
+  {
+   "name": "from",
+   "type": "StagePerson",
+   "required": true,
+   "text": "Who gives."
+  },
+  {
+   "name": "to",
+   "type": "StagePerson",
+   "required": true,
+   "text": "Who gets it."
+  },
+  {
+   "name": "gift",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What is given, such as a small GiftBox."
+  },
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "text": "Words on top, such as \"You got\"."
+  },
+  {
+   "name": "yours",
+   "type": "boolean",
+   "text": "The pair that is about the reader."
+  },
+  {
+   "name": "onClick",
+   "type": "() => void",
+   "text": "Makes it a button, for example to read the wish."
+  },
+  {
+   "name": "label",
+   "type": "(from: string, to: string) => string",
+   "default": "(from, to) => `${from} gave ${to} a gift`",
+   "text": "How it is read."
+  }
+ ],
+ "WishCard": [
+  {
+   "name": "children",
+   "type": "string",
+   "required": true,
+   "text": "The wish. One or two sentences."
+  },
+  {
+   "name": "from",
+   "type": "ReactNode",
+   "text": "Who wrote it."
+  },
+  {
+   "name": "look",
+   "type": "\"paper\" | \"popcorn\" | \"marshmallow\"",
+   "default": "\"paper\"",
+   "text": "What it is written on."
+  },
+  {
+   "name": "sticker",
+   "type": "ReactNode",
+   "text": "A color icon pinned to the top."
+  }
+ ],
+ "ReactionBar": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What the row is for, such as \"Send a cheer\". Read out."
+  },
+  {
+   "name": "reactions",
+   "type": "readonly Reaction[]",
+   "required": true,
+   "text": "The cheers, three to five."
+  },
+  {
+   "name": "onReact",
+   "type": "(value: string) => void",
+   "text": "Called on every press. People press many times in a row."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "48, 56 or 68 px across."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "A main button at the end, such as Start."
+  }
+ ],
+ "Reaction": [
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "What you get back when it is pressed."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Its name, such as \"Clap\". Read out."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "required": true,
+   "text": "The picture, best as a color icon."
+  }
+ ],
+ "SpeechBubble": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "What is said. New words jump in."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Who says it: a picture, or an Avatar."
+  },
+  {
+   "name": "from",
+   "type": "ReactNode",
+   "text": "The name of who says it."
+  },
+  {
+   "name": "side",
+   "type": "\"left\" | \"right\" | \"below\"",
+   "default": "\"left\"",
+   "text": "Where the speaker stands."
+  },
+  {
+   "name": "tone",
+   "type": "\"paper\" | \"main\"",
+   "default": "\"paper\"",
+   "text": "Paper for others, the main color for you or for the one thing to notice."
+  },
+  {
+   "name": "typing",
+   "type": "string | false",
+   "text": "Shows three dots until the words come. Pass what a screen reader hears, such as \"Jiab is typing\"."
+  }
+ ],
+ "StampCard": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Whose card it is, or what the stamps are for."
+  },
+  {
+   "name": "stamps",
+   "type": "number",
+   "required": true,
+   "text": "How many stamps are on it."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "10",
+   "text": "How many fit."
+  },
+  {
+   "name": "stamp",
+   "type": "ReactNode",
+   "default": "<PawColorIcon look=\"plain\" />",
+   "text": "The picture on a stamp."
+  },
+  {
+   "name": "reward",
+   "type": "ReactNode",
+   "text": "What waits in the last place, such as a gift."
+  },
+  {
+   "name": "note",
+   "type": "ReactNode",
+   "text": "One line about the reward."
+  },
+  {
+   "name": "columns",
+   "type": "number",
+   "default": "5",
+   "text": "How many side by side."
+  },
+  {
+   "name": "action",
+   "type": "ReactNode",
+   "text": "Shown under a full card, such as a button that takes the reward."
+  },
+  {
+   "name": "countLabel",
+   "type": "(stamps: number, max: number) => string",
+   "default": "(n, max) => `${n} of ${max}`",
+   "text": "How the count is written."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "The sound of a stamp."
+  }
+ ],
+ "CheckIn": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Name of the calendar, read before it."
+  },
+  {
+   "name": "days",
+   "type": "readonly CheckInDay[]",
+   "required": true,
+   "text": "The days, in order. The last one is the big one and gets more room."
+  },
+  {
+   "name": "done",
+   "type": "number",
+   "required": true,
+   "text": "How many days are done."
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "default": "true",
+   "text": "Whether the next day can be opened now. Turn it off until tomorrow."
+  },
+  {
+   "name": "onCheckIn",
+   "type": "(day: number) => void",
+   "text": "Called when somebody opens the next day. Add one to `done`."
+  },
+  {
+   "name": "dayLabel",
+   "type": "(day: number) => string",
+   "default": "(n) => `Day ${n}`",
+   "text": "How a day is written."
+  },
+  {
+   "name": "openLabel",
+   "type": "string",
+   "default": "\"Open\"",
+   "text": "Words on the day that can be opened."
+  },
+  {
+   "name": "doneLabel",
+   "type": "string",
+   "default": "\"done\"",
+   "text": "Read after a day that is done."
+  }
+ ],
+ "CheckInDay": [
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What you get that day."
+  },
+  {
+   "name": "reward",
+   "type": "string",
+   "required": true,
+   "text": "What it is, such as \"20 coins\"."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "text": "Another name than \"Day 1\"."
+  }
+ ],
+ "Scene": [
+  {
+   "name": "standing",
+   "type": "ReactNode",
+   "text": "Who stands on the hill. Their feet are behind the hill in front."
+  },
+  {
+   "name": "flags",
+   "type": "boolean | string",
+   "text": "Flags across the sky, or a CSS color to make them all one color. At night they are small lights."
+  },
+  {
+   "name": "sun",
+   "type": "\"right\" | \"middle\"",
+   "default": "\"right\"",
+   "text": "Where the sun and the moon are. Move them when something lies in front."
+  },
+  {
+   "name": "size",
+   "type": "\"picture\" | \"page\"",
+   "default": "\"page\"",
+   "text": "\"page\" for the top of a page, \"picture\" for a small picture on a card."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "What lies on top: a NavBar, a heading, a form."
+  }
+ ],
+ "Confetti": [
+  {
+   "name": "pieces",
+   "type": "number",
+   "default": "30",
+   "text": "How many bits of paper."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "The bang of the popper."
+  }
+ ],
+ "Countdown": [
+  {
+   "name": "to",
+   "type": "string | number | Date",
+   "required": true,
+   "text": "The moment it counts to. Write a time zone, such as \"2027-01-01T00:00:00+07:00\", or everybody gets their own midnight."
+  },
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What happens then."
+  },
+  {
+   "name": "labelHidden",
+   "type": "boolean",
+   "text": "Only reads the label out."
+  },
+  {
+   "name": "units",
+   "type": "readonly CountdownUnit[]",
+   "default": "countdownUnits",
+   "text": "What to count in. Leave out the days, and the hours go on past 24."
+  },
+  {
+   "name": "locale",
+   "type": "string",
+   "default": "\"en-US\"",
+   "text": "Language of the words under the numbers."
+  },
+  {
+   "name": "tone",
+   "type": "\"main\" | \"paper\"",
+   "default": "\"paper\"",
+   "text": "The color of the numbers' cards."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "Shown in its place when the moment is there."
+  },
+  {
+   "name": "onDone",
+   "type": "() => void",
+   "text": "Called once when it reaches zero while people are watching."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "Counts the last three seconds out loud."
+  }
+ ],
+ "HealthBar": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What it measures, such as \"Health\"."
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "required": true,
+   "text": "How much is left."
+  },
+  {
+   "name": "labelHidden",
+   "type": "boolean",
+   "text": "Only reads the label out. The picture says what it is."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "100",
+   "text": "The value when it is full."
+  },
+  {
+   "name": "kind",
+   "type": "\"health\" | \"energy\" | \"magic\"",
+   "default": "\"health\"",
+   "text": "Brings its own color and picture."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "default": "kinds[kind].icon",
+   "text": "Another picture at the start."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "default": "kinds[kind].color",
+   "text": "Another color. Any CSS color."
+  },
+  {
+   "name": "low",
+   "type": "number",
+   "default": "0.25",
+   "text": "From which share on the picture beats, to warn."
+  },
+  {
+   "name": "valueText",
+   "type": "string",
+   "text": "What is shown and read. \"72 / 100\" by default."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "The sounds of less and more."
+  }
+ ],
+ "Hearts": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "Whose hearts they are, such as \"Your hearts\". Read out."
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "required": true,
+   "text": "How many are left. Halves work too."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "5",
+   "text": "How many there can be."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "default": "<HeartColorIcon />",
+   "text": "Another picture than a heart."
+  },
+  {
+   "name": "size",
+   "type": "\"sm\" | \"md\" | \"lg\"",
+   "default": "\"md\"",
+   "text": "28, 40 or 56 px for one heart."
+  },
+  {
+   "name": "countLabel",
+   "type": "(value: number, max: number) => string",
+   "default": "(n, max) => `${n} of ${max}`",
+   "text": "How the number is read."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "The sounds of losing one and getting one back."
+  }
+ ],
+ "LevelBar": [
+  {
+   "name": "level",
+   "type": "number",
+   "required": true,
+   "text": "The level now."
+  },
+  {
+   "name": "xp",
+   "type": "number",
+   "required": true,
+   "text": "Points in this level."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "required": true,
+   "text": "Points until the next level."
+  },
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "text": "Whose level it is, or what it is called. Shown over the bar."
+  },
+  {
+   "name": "next",
+   "type": "ReactNode",
+   "text": "What waits at the next level, such as a small picture."
+  },
+  {
+   "name": "valueLabel",
+   "type": "(xp: number, max: number) => string",
+   "default": "(xp, max) => `${xp} / ${max} XP`",
+   "text": "How the points are written."
+  },
+  {
+   "name": "gainLabel",
+   "type": "(gained: number) => string",
+   "default": "(n) => `+${n}`",
+   "text": "How points that come in are written."
+  },
+  {
+   "name": "levelLabel",
+   "type": "(level: number) => string",
+   "default": "(n) => `Level ${n}`",
+   "text": "How the level is read."
+  },
+  {
+   "name": "upLabel",
+   "type": "string",
+   "default": "\"Level up!\"",
+   "text": "Said for a moment when there is a new level."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "The sounds of points and of a new level."
+  }
+ ],
+ "Inventory": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the bag, shown on top."
+  },
+  {
+   "name": "items",
+   "type": "readonly string[]",
+   "required": true,
+   "text": "What is in it."
+  },
+  {
+   "name": "size",
+   "type": "number",
+   "default": "12",
+   "text": "How many places it has."
+  },
+  {
+   "name": "columns",
+   "type": "number",
+   "default": "4",
+   "text": "How many side by side. The same on every screen, so people remember where things are."
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "text": "The id of the item that is picked up, when you keep it yourself."
+  },
+  {
+   "name": "defaultValue",
+   "type": "string",
+   "default": "\"\"",
+   "text": "The value at the start, when the component keeps it."
+  },
+  {
+   "name": "onValueChange",
+   "type": "(id: string) => void",
+   "text": "Called with the new value."
+  },
+  {
+   "name": "actions",
+   "type": "(item: string) => ReactNode",
+   "text": "Buttons for the picked item, such as Eat and Give away."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "Shown while nothing is picked."
+  },
+  {
+   "name": "labels",
+   "type": "{ common?, special?, rare?, fresh?, count?, room? }",
+   "text": "Every word it says, to translate it."
+  }
+ ],
+ "InventoryItem": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Tells the items apart."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Its name."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Its picture."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "text": "How many there are. One is not written."
+  },
+  {
+   "name": "rarity",
+   "type": "\"common\" | \"special\" | \"rare\"",
+   "text": "Brings a color and one to three stars."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "What it does, in one line."
+  },
+  {
+   "name": "fresh",
+   "type": "boolean",
+   "text": "A small mark for something nobody has looked at yet."
+  }
+ ],
+ "QuestList": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the list, such as \"Today\"."
+  },
+  {
+   "name": "quests",
+   "type": "readonly Quest[]",
+   "required": true,
+   "text": "The quests, in the order they show."
+  },
+  {
+   "name": "onClaim",
+   "type": "(id: string) => void",
+   "text": "Called when somebody takes a reward. Set `claimed` then."
+  },
+  {
+   "name": "labels",
+   "type": "{ claim?, claimOf?, claimed?, progress?, total?, reward? }",
+   "text": "Every word it says, to translate it."
+  }
+ ],
+ "Quest": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Tells the quests apart."
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "What to do, such as \"Feed five goldfish\"."
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "required": true,
+   "text": "How far it is."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "required": true,
+   "text": "When it is done."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Its picture."
+  },
+  {
+   "name": "reward",
+   "type": "{ art: ReactNode; text: string }",
+   "text": "What you get for it."
+  },
+  {
+   "name": "claimed",
+   "type": "boolean",
+   "text": "The reward is taken."
+  }
+ ],
+ "DialogueBox": [
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Who talks."
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "required": true,
+   "text": "What they say. New words are written letter by letter."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Their picture. It stands behind the box and looks over it."
+  },
+  {
+   "name": "side",
+   "type": "\"left\" | \"right\"",
+   "default": "\"left\"",
+   "text": "Where they stand."
+  },
+  {
+   "name": "choices",
+   "type": "readonly DialogueChoice[]",
+   "text": "Answers to pick from. They come when everything is said."
+  },
+  {
+   "name": "onChoose",
+   "type": "(value: string) => void",
+   "text": "Called with the value of the answer."
+  },
+  {
+   "name": "onNext",
+   "type": "() => void",
+   "text": "Goes to the next line. Without it, and without choices, the line simply stays."
+  },
+  {
+   "name": "nextLabel",
+   "type": "string",
+   "default": "\"Next\"",
+   "text": "The button when everything is said."
+  },
+  {
+   "name": "skipLabel",
+   "type": "string",
+   "default": "\"Skip\"",
+   "text": "The button while it is still being written."
+  },
+  {
+   "name": "lines",
+   "type": "number",
+   "default": "2",
+   "text": "Lines of room for the words, so nothing below jumps when the next line is longer."
+  },
+  {
+   "name": "speed",
+   "type": "number",
+   "default": "32",
+   "text": "Letters in a second. 0 writes everything at once."
+  },
+  {
+   "name": "voice",
+   "type": "SoundName | false",
+   "default": "\"type\"",
+   "text": "The voice: a short sound every few letters. `false` keeps them silent."
+  }
+ ],
+ "DialogueChoice": [
+  {
+   "name": "value",
+   "type": "string",
+   "required": true,
+   "text": "What you get back when it is chosen."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "The answer, as the player says it."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "A small picture in front."
+  }
+ ],
+ "Leaderboard": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the list, such as \"This week\"."
+  },
+  {
+   "name": "players",
+   "type": "readonly Player[]",
+   "required": true,
+   "text": "Everybody, in any order."
+  },
+  {
+   "name": "rows",
+   "type": "number",
+   "default": "5",
+   "text": "How many rows under the first three. If you are further down, your row comes last."
+  },
+  {
+   "name": "podium",
+   "type": "boolean",
+   "default": "true",
+   "text": "Turn it off for a plain list from the first place on."
+  },
+  {
+   "name": "scoreLabel",
+   "type": "(score: number) => string",
+   "default": "(n) => n.toLocaleString(\"en-US\")",
+   "text": "How points are written."
+  },
+  {
+   "name": "labels",
+   "type": "{ you?, place?, up?, down? }",
+   "text": "Every word it says, to translate it."
+  }
+ ],
+ "Player": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Tells the players apart."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Their name."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Their picture."
+  },
+  {
+   "name": "score",
+   "type": "number",
+   "required": true,
+   "text": "Their points. The list is sorted by them."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "text": "Background of the circle. Any CSS color."
+  },
+  {
+   "name": "you",
+   "type": "boolean",
+   "text": "The one who is looking."
+  },
+  {
+   "name": "moved",
+   "type": "number",
+   "text": "How many places they went up, or down with a minus."
+  }
+ ],
+ "ResultCard": [
+  {
+   "name": "title",
+   "type": "ReactNode",
+   "required": true,
+   "text": "How it went, such as \"You did it!\"."
+  },
+  {
+   "name": "stars",
+   "type": "number",
+   "required": true,
+   "text": "How many stars. None for a round that was lost."
+  },
+  {
+   "name": "as",
+   "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+   "default": "\"h2\"",
+   "text": "Heading level, so it fits the page around it."
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "default": "3",
+   "text": "How many there can be."
+  },
+  {
+   "name": "starsLabel",
+   "type": "(stars: number, max: number) => string",
+   "default": "(n, max) => `${n} of ${max} stars`",
+   "text": "How the stars are read."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Who played, under the stars."
+  },
+  {
+   "name": "score",
+   "type": "number",
+   "text": "The points. They count up."
+  },
+  {
+   "name": "scoreLabel",
+   "type": "ReactNode",
+   "default": "\"Points\"",
+   "text": "What the points are called."
+  },
+  {
+   "name": "formatScore",
+   "type": "(score: number) => string",
+   "default": "(n) => n.toLocaleString(\"en-US\")",
+   "text": "How points are written."
+  },
+  {
+   "name": "badge",
+   "type": "ReactNode",
+   "text": "A small word for something special, such as \"New record\"."
+  },
+  {
+   "name": "facts",
+   "type": "readonly { label: string; value: ReactNode; icon?: ReactNode }[]",
+   "text": "More about the round, such as the time and the coins."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One line to cheer, or a hint for the next try."
+  },
+  {
+   "name": "actions",
+   "type": "ReactNode",
+   "text": "What to do now: again, or on to the next one."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A sound for every star, and one for all of them."
+  }
+ ],
+ "EggMachine": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the machine, on its front."
+  },
+  {
+   "name": "onTurn",
+   "type": "() => string | null | Promise<string | null>",
+   "required": true,
+   "text": "Called when somebody turns the knob. Give back what is in the egg, or a promise of it. Give back `null` when there is no egg, and it is ready again."
+  },
+  {
+   "name": "onOpen",
+   "type": "(prize: string) => void",
+   "text": "Called when the egg is open."
+  },
+  {
+   "name": "price",
+   "type": "ReactNode",
+   "text": "What a turn costs, next to the knob."
+  },
+  {
+   "name": "eggs",
+   "type": "readonly Paint[]",
+   "default": "[\"pink\", \"gold\", \"blue\", \"green\", \"lilac\"]",
+   "text": "Colors of the eggs."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "The knob is stuck, for example without a coin."
+  },
+  {
+   "name": "labels",
+   "type": "{ turn?, ready?, wait?, drop?, egg?, got?, common?, special?, rare? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "The rattle, the egg and the prize."
+  }
+ ],
+ "EggPrize": [
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "What it is."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Its picture."
+  },
+  {
+   "name": "rarity",
+   "type": "\"common\" | \"special\" | \"rare\"",
+   "text": "Brings a color, one to three stars and its own sound."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One line more."
+  }
+ ],
+ "LuckyWheel": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What the wheel is for. Read out."
+  },
+  {
+   "name": "slices",
+   "type": "readonly string[]",
+   "required": true,
+   "text": "Two to twelve slices, clockwise. All are the same size, so tell people when the chances are not."
+  },
+  {
+   "name": "onSpin",
+   "type": "() => string | null | Promise<string | null>",
+   "required": true,
+   "text": "Called when somebody spins. Give back the id of the slice it stops on, or a promise of it. Give back `null` to stop without one."
+  },
+  {
+   "name": "onDone",
+   "type": "(slice: string) => void",
+   "text": "Called once when it stands still."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Nobody can spin now."
+  },
+  {
+   "name": "labels",
+   "type": "{ spin?, ready?, wait?, won? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A tick for every slice that goes by."
+  }
+ ],
+ "WheelSlice": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Tells the slices apart."
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What you win there. Keep it short."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Its picture."
+  },
+  {
+   "name": "color",
+   "type": "string",
+   "text": "Any light CSS color. By default the slices take turns."
+  }
+ ],
+ "ScratchCard": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the card, on top."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What is under the foil. It is in the page from the start, so decide on your server what somebody wins."
+  },
+  {
+   "name": "onDone",
+   "type": "() => void",
+   "text": "Called once when enough is scratched away."
+  },
+  {
+   "name": "enough",
+   "type": "number",
+   "default": "0.5",
+   "text": "How much has to be gone before the rest falls off, from 0 to 1."
+  },
+  {
+   "name": "actions",
+   "type": "ReactNode",
+   "text": "What to do then, such as a button for another card. Give the next card another `key`."
+  },
+  {
+   "name": "confetti",
+   "type": "boolean",
+   "text": "Paper bits when it is a prize."
+  },
+  {
+   "name": "labels",
+   "type": "{ scratch?, hidden?, show? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "The foil, and the end."
+  }
+ ],
+ "MemoryGame": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the game."
+  },
+  {
+   "name": "pairs",
+   "type": "readonly MemoryPair[]",
+   "required": true,
+   "text": "What to look for. Every one of them becomes two cards."
+  },
+  {
+   "name": "columns",
+   "type": "number",
+   "default": "4",
+   "text": "How many cards side by side, the same on every screen."
+  },
+  {
+   "name": "onDone",
+   "type": "(turns: number) => void",
+   "text": "Called when all pairs are found, with how many turns it took."
+  },
+  {
+   "name": "labels",
+   "type": "{ pairs?, turns?, card?, found?, won?, again? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "The cards, the pairs and the end."
+  }
+ ],
+ "MemoryPair": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Tells the pairs apart."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "What is on the two cards. Read out when one is turned."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Its picture."
+  }
+ ],
+ "CatchGame": [
+  {
+   "name": "label",
+   "type": "ReactNode",
+   "required": true,
+   "text": "Name of the game."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One line that says what to do, before it starts."
+  },
+  {
+   "name": "art",
+   "type": "ReactNode",
+   "text": "Who looks out. By default a chick."
+  },
+  {
+   "name": "trap",
+   "type": "ReactNode",
+   "text": "Something better not touched. It takes a point away."
+  },
+  {
+   "name": "tool",
+   "type": "ReactNode",
+   "default": "<ColorIcon drawing={mallet} look=\"sticker\" />",
+   "text": "What is in the hand, standing upright. By default a toy hammer. `null` for only the hand."
+  },
+  {
+   "name": "seconds",
+   "type": "number",
+   "default": "30",
+   "text": "How long a game is, in seconds."
+  },
+  {
+   "name": "pace",
+   "type": "\"calm\" | \"normal\" | \"quick\"",
+   "default": "\"normal\"",
+   "text": "How long they stay out of the hole."
+  },
+  {
+   "name": "holes",
+   "type": "9 | 6 | 3",
+   "default": "9",
+   "text": "Three, six or nine holes."
+  },
+  {
+   "name": "onDone",
+   "type": "(score: number) => void",
+   "text": "Called when the time is over."
+  },
+  {
+   "name": "labels",
+   "type": "{ start?, again?, score?, time?, hole?, friend?, trap?, done? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A chirp for each one, and the last three seconds."
+  }
+ ],
+ "Dice": [
+  {
+   "name": "count",
+   "type": "number",
+   "default": "2",
+   "text": "How many dice, one to six."
+  },
+  {
+   "name": "defaultValue",
+   "type": "readonly number[]",
+   "text": "What they show before the first roll, one number for each die."
+  },
+  {
+   "name": "onRoll",
+   "type": "() => readonly number[] | Promise<readonly number[]>",
+   "text": "Where the numbers come from. Give back one from 1 to 6 for each die, or a promise of them. Without it every number is as likely as the others."
+  },
+  {
+   "name": "onDone",
+   "type": "(values: readonly number[], total: number) => void",
+   "text": "Called once when they lie still."
+  },
+  {
+   "name": "tone",
+   "type": "\"main\" | \"coin\" | \"paper\"",
+   "default": "\"paper\"",
+   "text": "Color of the dice."
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "text": "Nobody can roll now."
+  },
+  {
+   "name": "labels",
+   "type": "{ roll?, ready?, rolling?, rolled? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "Dice on a table."
+  }
+ ],
+ "SystemMap": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What the map shows, such as “How an order travels”."
+  },
+  {
+   "name": "parts",
+   "type": "readonly MapPart[]",
+   "required": true,
+   "text": "The cards."
+  },
+  {
+   "name": "links",
+   "type": "readonly MapLink[]",
+   "required": true,
+   "text": "The roads between them."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One or two sentences, before the first step."
+  },
+  {
+   "name": "groups",
+   "type": "readonly MapGroup[]",
+   "text": "Parts that belong together, on a ground of their own."
+  },
+  {
+   "name": "steps",
+   "type": "readonly MapStep[]",
+   "text": "A story to play on the map, one step after the other."
+  },
+  {
+   "name": "direction",
+   "type": "\"auto\" | \"right\" | \"down\"",
+   "default": "\"auto\"",
+   "text": "Where it goes to. `auto` goes to the right, and down where that is too wide, such as on a phone."
+  },
+  {
+   "name": "board",
+   "type": "\"dots\" | \"plain\"",
+   "default": "\"dots\"",
+   "text": "What the board is made of."
+  },
+  {
+   "name": "guide",
+   "type": "ReactNode",
+   "default": "<ChickColorIcon look=\"sticker\" />",
+   "text": "Who explains it. By default a chick. `null` for nobody."
+  },
+  {
+   "name": "onStep",
+   "type": "(step: number) => void",
+   "text": "Called with the number of the step, counted from 0, and -1 for the start."
+  },
+  {
+   "name": "labels",
+   "type": "{ goesTo?, slow?, down?, later?, copies?, inside?, works?, fails?, whole?, closer?, full?, play?, pause?, back?, next?, step? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A soft sound for each step."
+  }
+ ],
+ "MapPart": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Links and steps call it by this."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Its real name, such as Orders."
+  },
+  {
+   "name": "kind",
+   "type": "string",
+   "text": "What it is, such as Service or Database."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Its picture. The color icons have a set for software."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "More about it. With this, the card can be pressed."
+  },
+  {
+   "name": "group",
+   "type": "string",
+   "text": "The id of the group it belongs to."
+  },
+  {
+   "name": "status",
+   "type": "\"slow\" | \"down\"",
+   "text": "Something is wrong with it."
+  },
+  {
+   "name": "count",
+   "type": "number",
+   "text": "The same thing this many times, such as three servers."
+  },
+  {
+   "name": "inside",
+   "type": "MapInside",
+   "text": "A map of its own. Pressing the card opens it."
+  },
+  {
+   "name": "at",
+   "type": "readonly [column: number, row: number]",
+   "text": "Column and row, counted from 0. Halves work too. When the map goes down, the two change places. Left out, it finds its own place."
+  }
+ ],
+ "MapInside": [
+  {
+   "name": "parts",
+   "type": "readonly MapPart[]",
+   "required": true,
+   "text": "The cards in it."
+  },
+  {
+   "name": "links",
+   "type": "readonly MapLink[]",
+   "required": true,
+   "text": "The roads between them."
+  },
+  {
+   "name": "groups",
+   "type": "readonly MapGroup[]",
+   "text": "Parts that belong together."
+  },
+  {
+   "name": "steps",
+   "type": "readonly MapStep[]",
+   "text": "A story of its own."
+  }
+ ],
+ "MapLink": [
+  {
+   "name": "from",
+   "type": "string",
+   "required": true,
+   "text": "The id of the part it starts from."
+  },
+  {
+   "name": "to",
+   "type": "string",
+   "required": true,
+   "text": "The id of the part it goes to."
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "text": "What goes along it, in a few words, such as “New order” or “HTTPS”."
+  },
+  {
+   "name": "later",
+   "type": "boolean",
+   "text": "A dotted road, for what happens later or in the background."
+  }
+ ],
+ "MapGroup": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Parts call it by this."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "The word on top of it."
+  }
+ ],
+ "MapStep": [
+  {
+   "name": "title",
+   "type": "string",
+   "required": true,
+   "text": "What happens, in a few words."
+  },
+  {
+   "name": "along",
+   "type": "readonly string[]",
+   "required": true,
+   "text": "The ids of the parts it goes through, in order. It can also go back along a road."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One or two sentences about it."
+  },
+  {
+   "name": "fail",
+   "type": "boolean",
+   "text": "It goes wrong here: the road turns red and the ball bounces off."
+  },
+  {
+   "name": "otherwise",
+   "type": "readonly MapStep[]",
+   "text": "The other way it can go: these steps come instead of this one and all after it. The reader chooses."
+  }
+ ],
+ "Sequence": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What is told, such as “Signing in”."
+  },
+  {
+   "name": "parts",
+   "type": "readonly SequencePart[]",
+   "required": true,
+   "text": "Who takes part, from left to right."
+  },
+  {
+   "name": "calls",
+   "type": "readonly SequenceCall[]",
+   "required": true,
+   "text": "Who says what to whom, from first to last."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One or two sentences, before the first call."
+  },
+  {
+   "name": "board",
+   "type": "\"dots\" | \"plain\"",
+   "default": "\"dots\"",
+   "text": "What the board is made of."
+  },
+  {
+   "name": "guide",
+   "type": "ReactNode",
+   "default": "<ChickColorIcon look=\"sticker\" />",
+   "text": "Who explains it. By default a chick. `null` for nobody."
+  },
+  {
+   "name": "onStep",
+   "type": "(step: number) => void",
+   "text": "Called with the number of the call, counted from 0, and -1 for the start."
+  },
+  {
+   "name": "labels",
+   "type": "{ answer?, fails?, says?, whole?, closer?, full?, play?, pause?, back?, next?, step? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A soft sound for each step."
+  }
+ ],
+ "SequencePart": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Calls say who they mean by this."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Its real name, such as Accounts."
+  },
+  {
+   "name": "kind",
+   "type": "string",
+   "text": "What it is, such as Service or Person."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Its picture."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "More about it. With this, the card can be pressed."
+  }
+ ],
+ "SequenceCall": [
+  {
+   "name": "from",
+   "type": "string",
+   "required": true,
+   "text": "The id of who begins."
+  },
+  {
+   "name": "to",
+   "type": "string",
+   "required": true,
+   "text": "The id of who it is for. The same as `from` for something it does by itself."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "What goes along the arrow, in a few words."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One or two sentences about it, for the one who explains."
+  },
+  {
+   "name": "answer",
+   "type": "boolean",
+   "text": "An answer to an earlier call. The arrow is dotted."
+  },
+  {
+   "name": "fail",
+   "type": "boolean",
+   "text": "It goes wrong here. The arrow is red."
+  },
+  {
+   "name": "block",
+   "type": "string",
+   "text": "Calls in a row with the same words here get a frame around them, such as “Only the first time”."
+  }
+ ],
+ "Flowchart": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What is decided, such as “Can I bring this back?”."
+  },
+  {
+   "name": "steps",
+   "type": "readonly FlowStep[]",
+   "required": true,
+   "text": "What is done and what is asked."
+  },
+  {
+   "name": "links",
+   "type": "readonly FlowLink[]",
+   "required": true,
+   "text": "What comes after what."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One or two sentences, before the first step."
+  },
+  {
+   "name": "start",
+   "type": "string",
+   "text": "The id of where to begin. By default the one that is a start, or else the first."
+  },
+  {
+   "name": "direction",
+   "type": "\"auto\" | \"right\" | \"down\"",
+   "default": "\"down\"",
+   "text": "Where it goes to. `auto` goes to the right, and down where that is too wide."
+  },
+  {
+   "name": "board",
+   "type": "\"dots\" | \"plain\"",
+   "default": "\"dots\"",
+   "text": "What the board is made of."
+  },
+  {
+   "name": "guide",
+   "type": "ReactNode",
+   "default": "<ChickColorIcon look=\"sticker\" />",
+   "text": "Who explains it. By default a chick. `null` for nobody."
+  },
+  {
+   "name": "onMove",
+   "type": "(id: string) => void",
+   "text": "Called with the id of the step that was reached."
+  },
+  {
+   "name": "labels",
+   "type": "{ here?, next?, back?, again?, goesTo?, whole?, closer?, full? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A soft sound for each move."
+  }
+ ],
+ "FlowStep": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Links call it by this."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "What is done, or what is asked."
+  },
+  {
+   "name": "kind",
+   "type": "\"start\" | \"step\" | \"question\" | \"end\"",
+   "text": "What it is. A question has more than one way out. By default a step."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One or two sentences about it."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "A small picture beside the name. Not on a question."
+  },
+  {
+   "name": "at",
+   "type": "readonly [column: number, row: number]",
+   "text": "Column and row, counted from 0, when it goes to the right. When it goes down, the two change places. Left out, it finds its own place."
+  }
+ ],
+ "FlowLink": [
+  {
+   "name": "from",
+   "type": "string",
+   "required": true,
+   "text": "The id of the step it starts from."
+  },
+  {
+   "name": "to",
+   "type": "string",
+   "required": true,
+   "text": "The id of the step it goes to."
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "text": "The answer that leads this way, such as “Yes”."
+  }
+ ],
+ "StateMap": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What has these states, such as “An order”."
+  },
+  {
+   "name": "states",
+   "type": "readonly MapState[]",
+   "required": true,
+   "text": "Every state it can be in."
+  },
+  {
+   "name": "moves",
+   "type": "readonly MapMove[]",
+   "required": true,
+   "text": "How it gets from one to another."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One or two sentences, before the first move."
+  },
+  {
+   "name": "start",
+   "type": "string",
+   "default": "states[0]?.id",
+   "text": "The id of the first state. By default the first in the list."
+  },
+  {
+   "name": "direction",
+   "type": "\"auto\" | \"right\" | \"down\"",
+   "default": "\"auto\"",
+   "text": "Where it goes to. `auto` goes to the right, and down where that is too wide."
+  },
+  {
+   "name": "board",
+   "type": "\"dots\" | \"plain\"",
+   "default": "\"dots\"",
+   "text": "What the board is made of."
+  },
+  {
+   "name": "guide",
+   "type": "ReactNode",
+   "default": "<ChickColorIcon look=\"sticker\" />",
+   "text": "Who explains it. By default a chick. `null` for nobody."
+  },
+  {
+   "name": "onMove",
+   "type": "(id: string) => void",
+   "text": "Called with the id of the new state."
+  },
+  {
+   "name": "labels",
+   "type": "{ here?, next?, back?, again?, goesTo?, whole?, closer?, full? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A soft sound for each move."
+  }
+ ],
+ "MapState": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Links call it by this."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "How it is now, in a word or two, such as Paid."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One or two sentences about it."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Its picture."
+  },
+  {
+   "name": "color",
+   "type": "\"go\" | \"stop\" | \"coin\" | \"common\" | \"rare\" | \"special\"",
+   "text": "A color, for a state that is good, bad or waiting."
+  },
+  {
+   "name": "at",
+   "type": "readonly [column: number, row: number]",
+   "text": "Column and row, counted from 0, when it goes to the right. When it goes down, the two change places. Left out, it finds its own place."
+  }
+ ],
+ "MapMove": [
+  {
+   "name": "from",
+   "type": "string",
+   "required": true,
+   "text": "The id of the state before."
+  },
+  {
+   "name": "to",
+   "type": "string",
+   "required": true,
+   "text": "The id of the state after."
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "required": true,
+   "text": "What has to happen for it, such as “The money comes in”."
+  }
+ ],
+ "DataTables": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What is kept here, such as “What the shop remembers”."
+  },
+  {
+   "name": "tables",
+   "type": "readonly DataTable[]",
+   "required": true,
+   "text": "The tables, with their fields."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One or two sentences, before a table is picked."
+  },
+  {
+   "name": "board",
+   "type": "\"dots\" | \"plain\"",
+   "default": "\"dots\"",
+   "text": "What the board is made of."
+  },
+  {
+   "name": "guide",
+   "type": "ReactNode",
+   "default": "<ChickColorIcon look=\"sticker\" />",
+   "text": "Who explains it. By default a chick. `null` for nobody."
+  },
+  {
+   "name": "onPick",
+   "type": "(id: string | undefined) => void",
+   "text": "Called with the id of the table that was picked, or nothing."
+  },
+  {
+   "name": "labels",
+   "type": "{ key?, many?, one?, pointsTo?, maybe?, whole?, closer?, full? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A soft sound when a table is picked."
+  }
+ ],
+ "DataTable": [
+  {
+   "name": "id",
+   "type": "string",
+   "required": true,
+   "text": "Fields call it by this."
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Its real name, such as orders."
+  },
+  {
+   "name": "fields",
+   "type": "readonly DataField[]",
+   "required": true,
+   "text": "What is in every row."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Its picture."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One or two sentences about it."
+  },
+  {
+   "name": "at",
+   "type": "readonly [column: number, row: number]",
+   "text": "Column and row, counted from 0. Left out, it finds its own place."
+  }
+ ],
+ "DataField": [
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Its real name, such as email."
+  },
+  {
+   "name": "type",
+   "type": "string",
+   "text": "What is in it, such as text or number."
+  },
+  {
+   "name": "key",
+   "type": "boolean",
+   "text": "Every row has its own value here."
+  },
+  {
+   "name": "to",
+   "type": "string",
+   "text": "The table and field it points to, such as `users.id`. This draws the road."
+  },
+  {
+   "name": "maybe",
+   "type": "boolean",
+   "text": "It can be empty."
+  }
+ ],
+ "Layers": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What is built like this, such as “Our app”."
+  },
+  {
+   "name": "layers",
+   "type": "readonly Layer[]",
+   "required": true,
+   "text": "The layers, from top to bottom."
+  },
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "text": "One or two sentences, before the first layer."
+  },
+  {
+   "name": "board",
+   "type": "\"dots\" | \"plain\"",
+   "default": "\"dots\"",
+   "text": "What the board is made of."
+  },
+  {
+   "name": "guide",
+   "type": "ReactNode",
+   "default": "<ChickColorIcon look=\"sticker\" />",
+   "text": "Who explains it. By default a chick. `null` for nobody."
+  },
+  {
+   "name": "onStep",
+   "type": "(layer: number) => void",
+   "text": "Called with the number of the layer, counted from 0, and -1 for none."
+  },
+  {
+   "name": "labels",
+   "type": "{ whole?, closer?, full?, play?, pause?, back?, next?, step? }",
+   "text": "Every word it says, to translate it."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "default": "true",
+   "text": "A soft sound for each layer."
+  }
+ ],
+ "Layer": [
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "What this layer is for, such as “What people see”."
+  },
+  {
+   "name": "text",
+   "type": "ReactNode",
+   "text": "One or two sentences about it."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "Its picture."
+  },
+  {
+   "name": "items",
+   "type": "readonly LayerItem[]",
+   "text": "What is in it."
+  },
+  {
+   "name": "color",
+   "type": "\"common\" | \"coin\" | \"go\" | \"rare\" | \"special\" | \"stop\"",
+   "text": "Its color. By default each layer gets another one."
+  }
+ ],
+ "LayerItem": [
+  {
+   "name": "name",
+   "type": "string",
+   "required": true,
+   "text": "Its real name, such as React."
+  },
+  {
+   "name": "icon",
+   "type": "ReactNode",
+   "text": "A small picture beside it."
+  }
+ ],
+ "JiabProvider": [
+  {
+   "name": "children",
+   "type": "ReactNode",
+   "required": true,
+   "text": "What goes inside."
+  },
+  {
+   "name": "sound",
+   "type": "boolean",
+   "text": "Off by default. Let the player turn it on."
+  },
+  {
+   "name": "toastLimit",
+   "type": "number",
+   "default": "3",
+   "text": "Most toasts on screen at once."
+  }
+ ],
+ "LinkItem": [
+  {
+   "name": "label",
+   "type": "string",
+   "required": true,
+   "text": "What people read."
+  },
+  {
+   "name": "href",
+   "type": "string",
+   "required": true,
+   "text": "Where it goes."
+  }
+ ]
+}
