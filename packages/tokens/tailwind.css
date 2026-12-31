@@ -1,0 +1,208 @@
+/* Jiab UI tokens as Tailwind CSS 4 utilities: bg-panel, text-ink, bg-main, ease-squish and so on. */
+@theme inline {
+  --color-ink: var(--jiab-ink);
+  --color-ink-soft: var(--jiab-ink-soft);
+  --color-paper: var(--jiab-paper);
+  --color-panel: var(--jiab-panel);
+  --color-panel-soft: var(--jiab-panel-soft);
+  --color-panel-deep: var(--jiab-panel-deep);
+  --color-edge: var(--jiab-edge);
+  --color-lip: var(--jiab-lip);
+  --color-outline: var(--jiab-outline);
+  --color-bright: var(--jiab-bright);
+  --color-dark: var(--jiab-dark);
+  --color-main: var(--jiab-main);
+  --color-main-lip: var(--jiab-main-lip);
+  --color-on-main: var(--jiab-on-main);
+  --color-accent: var(--jiab-accent);
+  --color-bold: var(--jiab-bold);
+  --color-tint: color-mix(in oklab, var(--jiab-paper), var(--jiab-accent) 17%);
+  --color-focus: var(--jiab-focus);
+  --color-coin: var(--jiab-coin);
+  --color-go: var(--jiab-go);
+  --color-stop: var(--jiab-stop);
+  --color-error: var(--jiab-error);
+  --color-on-tone: var(--jiab-on-tone);
+  --color-common: var(--jiab-common);
+  --color-special: var(--jiab-special);
+  --color-rare: var(--jiab-rare);
+  --color-yours: var(--jiab-yours);
+  --color-dusk: var(--jiab-dusk);
+  --color-night-1: var(--jiab-night-1);
+  --color-night-2: var(--jiab-night-2);
+  --color-sky-1: var(--jiab-sky-1);
+  --color-sky-2: var(--jiab-sky-2);
+  --color-sky-3: var(--jiab-sky-3);
+  --color-hill-1: var(--jiab-hill-1);
+  --color-hill-2: var(--jiab-hill-2);
+  --color-hill-3: var(--jiab-hill-3);
+  --color-hill-4: var(--jiab-hill-4);
+
+  --font-jiab: var(--jiab-font, "Fredoka Variable", "Fredoka", "Itim", ui-rounded, system-ui, sans-serif);
+}
+
+@theme {
+  /* covers the page behind a dialog or drawer, in every theme */
+  --color-night: #201a36;
+
+  /* gift papers, the same in every theme. The light edge and the shade are in src/wraps.ts */
+  --color-wrap-orange: #f68b48;
+  --color-wrap-rose: #ea7f90;
+  --color-wrap-sunny: #f5c65c;
+  --color-wrap-mint: #5fb9a8;
+  --color-wrap-sky: #74aae3;
+  --color-wrap-grape: #a28cdb;
+  --color-wrap-cream: #f6e5c7;
+  --color-wrap-kraft: #cda274;
+
+  /* sizes used by the components, in rem so they follow the reader's text size */
+  --text-note: 1rem;
+  --text-note--line-height: 1.35;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.4;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.35;
+  --text-label: 1.1875rem;
+  --text-label--line-height: 1.2;
+  --text-title: 1.4375rem;
+  --text-title--line-height: 1.15;
+
+  /* squish springs back after a press and soft opens something. glide goes from one place to another and gentle follows the pointer: those two never go too far */
+  --ease-squish: cubic-bezier(0.3, 1.9, 0.5, 1);
+  --ease-soft: cubic-bezier(0.3, 1.7, 0.5, 1);
+  --ease-glide: cubic-bezier(0.25, 0.6, 0.25, 1);
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-pop: jiab-pop 0.3s ease-out;
+  --animate-arrive: jiab-arrive 0.4s ease-out;
+  --animate-shake: jiab-shake 0.4s;
+  --animate-nudge: jiab-nudge 0.36s;
+  --animate-dot: jiab-dot 0.9s infinite;
+  --animate-blink: jiab-blink 1s steps(1) infinite;
+  --animate-rattle: jiab-shake 0.42s infinite;
+  --animate-candy: jiab-candy 2.1s linear infinite;
+  --animate-shine: jiab-shine 1.8s ease-in-out infinite;
+  --animate-egg: jiab-egg 3.4s infinite;
+  --animate-egg-cap: jiab-egg-cap 3.4s infinite;
+  --animate-egg-chick: jiab-egg-chick 3.4s infinite;
+  --animate-flap-down: jiab-flap-down 0.22s ease-in both;
+  --animate-flap-up: jiab-flap-up 0.34s 0.22s ease-out both;
+  --animate-grow: jiab-grow 0.7s cubic-bezier(0.3, 1.25, 0.5, 1) backwards;
+  --animate-draw: jiab-draw 0.9s ease-out backwards;
+  --animate-land: jiab-land 0.5s backwards;
+  --animate-beat: jiab-beat 0.9s ease-in-out infinite;
+  --animate-float: jiab-float 1.3s ease-out both;
+  --animate-confetti: jiab-confetti 2.4s cubic-bezier(0.3, 0.2, 0.6, 1) both;
+
+  @keyframes jiab-pop {
+    0% { scale: 0.7; }
+    60% { scale: 1.06; }
+  }
+  @keyframes jiab-arrive {
+    0% { translate: 0 -1rem; scale: 0.94; opacity: 0; }
+    55% { translate: 0 3px; scale: 1.01; opacity: 1; }
+  }
+  @keyframes jiab-shake {
+    20% { rotate: -7deg; }
+    45% { rotate: 7deg; }
+    70% { rotate: -5deg; }
+  }
+  @keyframes jiab-nudge {
+    25% { translate: -7px; }
+    50% { translate: 6px; }
+    75% { translate: -3px; }
+  }
+  @keyframes jiab-dot {
+    40% { translate: 0 -6px; }
+  }
+  @keyframes jiab-blink {
+    50% { opacity: 0; }
+  }
+  /* three stripes further it looks the same again */
+  @keyframes jiab-candy {
+    to { background-position: 0 0; }
+  }
+  /* the light comes from the left side of the window and leaves on the right */
+  @keyframes jiab-shine {
+    from { background-position: 100vw 0; }
+    to { background-position: -100vw 0; }
+  }
+  /* An egg that rocks and opens. One property with every step written out, so the graphics card can run it alone */
+  @keyframes jiab-egg {
+    0%, 38%, 50%, 100% { transform: rotate(0deg) scale(1, 1); }
+    5% { transform: rotate(-9deg) scale(1, 1); }
+    12% { transform: rotate(9deg) scale(1, 1); }
+    19% { transform: rotate(-9deg) scale(1, 1); }
+    26% { transform: rotate(9deg) scale(1, 1); }
+    33% { transform: rotate(-4deg) scale(1, 1); }
+    42% { transform: rotate(0deg) scale(1.08, 0.9); }
+    46% { transform: rotate(0deg) scale(0.96, 1.05); }
+  }
+  @keyframes jiab-egg-cap {
+    0%, 43%, 96%, 100% { transform: translate(0%, 0%) rotate(0deg); }
+    50% { transform: translate(7%, -42%) rotate(18deg); }
+    55%, 88% { transform: translate(5%, -34%) rotate(11deg); }
+    63%, 79% { transform: translate(2%, -34%) rotate(4deg); }
+    71% { transform: translate(8%, -34%) rotate(17deg); }
+  }
+  @keyframes jiab-egg-chick {
+    0%, 43%, 96%, 100% { transform: translate(0%, 0%) rotate(0deg); }
+    50% { transform: translate(0%, -30%) rotate(0deg); }
+    55%, 88% { transform: translate(0%, -24%) rotate(0deg); }
+    63%, 79% { transform: translate(-2%, -24%) rotate(-7deg); }
+    71% { transform: translate(2%, -24%) rotate(7deg); }
+  }
+  /* the two halves of a card in Countdown */
+  @keyframes jiab-flap-down {
+    from { transform: perspective(12rem) rotateX(0deg); }
+    to { transform: perspective(12rem) rotateX(-90deg); }
+  }
+  @keyframes jiab-flap-up {
+    0% { transform: perspective(12rem) rotateX(90deg); }
+    60% { transform: perspective(12rem) rotateX(0deg); }
+    78% { transform: perspective(12rem) rotateX(16deg); }
+    100% { transform: perspective(12rem) rotateX(0deg); }
+  }
+  /* bars come up out of the line they stand on, and lines are drawn from left to right */
+  @keyframes jiab-grow {
+    from { transform: translateY(var(--from, 100%)); }
+  }
+  @keyframes jiab-draw {
+    from { clip-path: inset(-2rem 100% -2rem 0); }
+    to { clip-path: inset(-2rem 0% -2rem 0); }
+  }
+  /* something won comes down hard and stays */
+  @keyframes jiab-land {
+    0% { scale: 2.4; rotate: 24deg; opacity: 0; animation-timing-function: ease-in; }
+    45% { scale: 0.86; rotate: 0deg; opacity: 1; animation-timing-function: ease-out; }
+    72% { scale: 1.08; }
+  }
+  @keyframes jiab-beat {
+    15% { scale: 1.16; }
+    30% { scale: 1; }
+    45% { scale: 1.1; }
+    65% { scale: 1; }
+  }
+  @keyframes jiab-float {
+    0% { translate: 0 0; scale: 0.5; }
+    20% { scale: 1.15; }
+    70% { opacity: 1; }
+    100% { translate: var(--drift, 0) -7rem; rotate: var(--turn, 12deg); opacity: 0; }
+  }
+  @keyframes jiab-confetti {
+    0% { translate: 0 0; rotate: 0deg; }
+    80% { opacity: 1; }
+    100% { translate: var(--drift, 0) 110cqh; rotate: var(--turn, 480deg); opacity: 0; }
+  }
+}
+
+/* Thai puts vowels and tone marks above and below the letters. In Itim they need 1.5 to stay clear of the next line. Set lang="th" on the page or on a part of it */
+:lang(th) {
+  --text-note--line-height: 1.5;
+  --text-body--line-height: 1.55;
+  --text-lead--line-height: 1.5;
+  --text-label--line-height: 1.5;
+  --text-title--line-height: 1.5;
+  --leading-tight: 1.5;
+  --leading-snug: 1.5;
+}
